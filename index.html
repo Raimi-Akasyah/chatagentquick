@@ -1,13 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=chat.html">
-  <title>Company Assistant Portal</title>
-  <script>window.location.replace("chat.html");</script>
+  <meta name="description" content="E-Tanya menyediakan akses mudah kepada pembantu pertanyaan digital.">
+  <meta name="theme-color" content="#12304a">
+  <title>E-Tanya | Portal Pertanyaan Digital</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <p>Redirecting to the portal. <a href="chat.html">Continue to AI Pintar</a>.</p>
+<body class="et-body">
+  <a class="et-skip-link" href="#main-content">Langkau ke kandungan utama</a>
+  <div class="et-service-strip">
+    <div class="et-container et-service-strip-inner">
+      <span>PERKHIDMATAN DIGITAL</span>
+      <span>Portal pertanyaan E-Tanya</span>
+    </div>
+  </div>
+
+  <header class="et-header">
+    <div class="et-container et-header-inner">
+      <a class="et-brand" href="index.html" aria-label="E-Tanya, laman utama">
+        <span class="et-brand-mark" aria-hidden="true">ET</span>
+        <span class="et-brand-copy">
+          <strong>E-Tanya</strong>
+          <small>Portal Pertanyaan Digital</small>
+        </span>
+      </a>
+      <nav class="et-navigation" aria-label="Navigasi utama">
+        <a class="et-nav-link et-nav-current" href="index.html" aria-current="page">Laman utama</a>
+        <a class="et-nav-link" href="#perkhidmatan">Perkhidmatan</a>
+        <a class="et-button et-button-primary et-nav-button" href="chat.html">Log masuk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="et-hero">
+      <div class="et-container et-hero-grid">
+        <div class="et-hero-copy">
+          <p class="et-kicker"><span class="et-kicker-rule"></span> PUSAT PERTANYAAN DIGITAL</p>
+          <h1>Maklumat dan bantuan, <span>lebih mudah diakses.</span></h1>
+          <p class="et-lead">E-Tanya menghubungkan anda dengan pembantu digital untuk mendapatkan panduan dan meneruskan pertanyaan dalam satu ruang.</p>
+          <div class="et-hero-actions">
+            <a class="et-button et-button-primary" href="chat.html">Mulakan pertanyaan <span aria-hidden="true">→</span></a>
+            <a class="et-text-link" href="#cara-guna">Lihat cara penggunaan</a>
+          </div>
+          <p class="et-hero-caption"><span class="et-status-dot"></span> Akses melalui pelayar web · Bahasa Melayu</p>
+        </div>
+
+        <aside class="et-process-card" aria-labelledby="process-title">
+          <div class="et-process-card-head">
+            <span class="et-process-symbol" aria-hidden="true">ET</span>
+            <span class="et-card-overline">PANDUAN RINGKAS</span>
+          </div>
+          <h2 id="process-title">Bagaimana E-Tanya membantu</h2>
+          <ol class="et-process-list">
+            <li>
+              <span class="et-step-number">01</span>
+              <div><strong>Log masuk</strong><p>Gunakan akaun portal yang diberikan kepada anda.</p></div>
+            </li>
+            <li>
+              <span class="et-step-number">02</span>
+              <div><strong>Hantar pertanyaan</strong><p>Terangkan perkara yang ingin anda ketahui.</p></div>
+            </li>
+            <li>
+              <span class="et-step-number">03</span>
+              <div><strong>Teruskan perbualan</strong><p>Dapatkan panduan melalui ruang pembantu digital.</p></div>
+            </li>
+          </ol>
+          <a class="et-card-link" href="chat.html">Pergi ke pembantu <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="perkhidmatan" class="et-section et-container">
+      <div class="et-section-heading">
+        <div>
+          <p class="et-kicker">PERKHIDMATAN</p>
+          <h2>Satu portal, satu titik mula</h2>
+        </div>
+        <p>Gunakan E-Tanya untuk mengakses pembantu digital dengan aliran yang ringkas dan jelas.</p>
+      </div>
+
+      <div id="cara-guna" class="et-feature-grid">
+        <article class="et-feature-card">
+          <span class="et-feature-index">01</span>
+          <h3>Akses berpusat</h3>
+          <p>Mulakan pertanyaan melalui satu portal tanpa perlu mencari pautan pembantu yang berasingan.</p>
+        </article>
+        <article class="et-feature-card">
+          <span class="et-feature-index">02</span>
+          <h3>Mudah digunakan</h3>
+          <p>Antara muka yang jelas, dengan susun atur yang menyesuaikan diri untuk telefon dan komputer.</p>
+        </article>
+        <article class="et-feature-card">
+          <span class="et-feature-index">03</span>
+          <h3>Perbualan berterusan</h3>
+          <p>Ajukan soalan susulan dalam ruang pembantu selepas log masuk.</p>
+        </article>
+      </div>
+
+      <aside class="et-notice" aria-label="Peringatan keselamatan">
+        <span class="et-notice-mark" aria-hidden="true">!</span>
+        <p><strong>Peringatan:</strong> Jangan masukkan kata laluan peribadi, nombor pengenalan atau maklumat sulit ke dalam ruang perbualan.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="et-footer">
+    <div class="et-container et-footer-inner">
+      <a class="et-footer-brand" href="index.html">E-Tanya</a>
+      <p>Portal pertanyaan digital</p>
+      <p class="et-footer-note">Untuk bantuan lanjut, sila gunakan saluran rasmi organisasi anda.</p>
+    </div>
+  </footer>
 </body>
 </html>

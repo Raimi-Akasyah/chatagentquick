@@ -1,47 +1,94 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Pintar | Company Assistant Portal</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12304a">
+  <title>Pembantu E-Tanya</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <nav class="navbar" aria-label="Navigasi portal">
-      <span class="brand">Company Assistant Portal</span>
-      <div class="nav-content">
-        <span class="user-email">AI Pintar Sidang</span>
-        <button id="logout" class="button button-outline button-small" type="button" style="display:none">Log keluar</button>
-      </div>
-    </nav>
+<body class="et-body">
+  <a class="et-skip-link" href="#main-content">Langkau ke kandungan utama</a>
+  <div class="et-service-strip">
+    <div class="et-container et-service-strip-inner">
+      <span>PERKHIDMATAN DIGITAL</span>
+      <span>E-Tanya · Pembantu pertanyaan</span>
+    </div>
+  </div>
+
+  <header class="et-header">
+    <div class="et-container et-header-inner">
+      <a class="et-brand" href="index.html" aria-label="E-Tanya, laman utama">
+        <span class="et-brand-mark" aria-hidden="true">ET</span>
+        <span class="et-brand-copy">
+          <strong>E-Tanya</strong>
+          <small>Portal Pertanyaan Digital</small>
+        </span>
+      </a>
+      <nav class="et-navigation" aria-label="Navigasi utama">
+        <a class="et-nav-link" href="index.html">Laman utama</a>
+        <a class="et-nav-link et-nav-current" href="#assistant" aria-current="page">Pembantu</a>
+        <button id="logout" class="et-button et-button-secondary" type="button" style="display:none">Log keluar</button>
+      </nav>
+    </div>
   </header>
 
-  <main class="page-container portal-main">
-    <div class="page-heading">
-      <p class="eyebrow">Pembantu syarikat</p>
-      <h1>AI Pintar Sidang</h1>
-      <p class="text-muted">Log masuk untuk meneruskan perbualan dengan pembantu anda.</p>
-    </div>
+  <main id="main-content" class="et-container et-assistant-page">
+    <nav class="et-breadcrumb" aria-label="Jejak navigasi">
+      <a href="index.html">Laman utama</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Pembantu E-Tanya</span>
+    </nav>
 
-    <section id="login" class="login-card">
-      <p class="eyebrow">Selamat datang</p>
-      <h1>Log masuk</h1>
-      <p class="text-muted">Gunakan akaun demo portal anda untuk membuka chat.</p>
-      <div class="form-field">
-        <label for="u">Nama pengguna</label>
-        <input id="u" autocomplete="username" placeholder="Nama pengguna">
+    <section id="assistant" class="et-assistant-heading">
+      <div>
+        <p class="et-kicker">RUANG PERTANYAAN DIGITAL</p>
+        <h1>AI Pintar Sidang</h1>
+        <p>Log masuk untuk mendapatkan akses kepada pembantu pertanyaan E-Tanya.</p>
       </div>
-      <div class="form-field">
-        <label for="p">Kata laluan</label>
-        <input id="p" type="password" autocomplete="current-password" placeholder="Kata laluan">
-      </div>
-      <p id="err" class="form-error" role="alert" aria-live="polite"></p>
-      <button id="btn" class="button button-full" type="button">Masuk</button>
+      <span class="et-service-badge">Akses berasaskan akaun</span>
     </section>
 
-    <iframe id="chat" class="chat-frame" title="AI Pintar" allow="clipboard-read; clipboard-write; microphone" style="display:none"></iframe>
+    <div class="et-assistant-layout">
+      <section id="login" class="et-login-card" aria-labelledby="login-title">
+        <p class="et-kicker">AKSES PENGGUNA</p>
+        <h2 id="login-title">Log masuk</h2>
+        <p class="et-login-intro">Masukkan akaun demo portal untuk meneruskan.</p>
+        <div class="et-form-field">
+          <label for="u">Nama pengguna</label>
+          <input id="u" autocomplete="username" placeholder="Nama pengguna">
+        </div>
+        <div class="et-form-field">
+          <label for="p">Kata laluan</label>
+          <input id="p" type="password" autocomplete="current-password" placeholder="Kata laluan">
+        </div>
+        <p id="err" class="et-form-error" role="alert" aria-live="polite"></p>
+        <button id="btn" class="et-button et-button-primary et-login-button" type="button">Log masuk</button>
+        <p class="et-privacy-note">Jangan gunakan kata laluan peribadi atau masukkan maklumat sulit dalam perbualan.</p>
+      </section>
+
+      <aside id="chat-guide" class="et-guide-card" aria-labelledby="guide-title">
+        <p class="et-kicker">PANDUAN PENGGUNA</p>
+        <h2 id="guide-title">Cara menggunakan pembantu</h2>
+        <ol class="et-guide-list">
+          <li><span>1</span><div><strong>Log masuk</strong><p>Gunakan akaun demo yang disediakan oleh pengurus portal.</p></div></li>
+          <li><span>2</span><div><strong>Taip pertanyaan</strong><p>Nyatakan soalan anda dengan ringkas dan jelas.</p></div></li>
+          <li><span>3</span><div><strong>Semak panduan</strong><p>Teruskan perbualan untuk mendapatkan maklumat berkaitan.</p></div></li>
+        </ol>
+        <div class="et-guide-footer">E-Tanya · Khidmat pertanyaan digital</div>
+      </aside>
+
+      <iframe id="chat" class="et-chat-frame" title="AI Pintar Sidang" allow="clipboard-read; clipboard-write; microphone" style="display:none"></iframe>
+    </div>
   </main>
+
+  <footer class="et-footer">
+    <div class="et-container et-footer-inner">
+      <a class="et-footer-brand" href="index.html">E-Tanya</a>
+      <p>Portal pertanyaan digital</p>
+      <p class="et-footer-note">Untuk bantuan lanjut, sila gunakan saluran rasmi organisasi anda.</p>
+    </div>
+  </footer>
 
 <script>
   const API_URL = "https://klhjbosncgqt7cny7sya4pj5aq0mrhjz.lambda-url.ap-southeast-2.on.aws/";
@@ -61,10 +108,11 @@
       const d = await r.json();
       if (!r.ok) { err.textContent = d.error || "Gagal"; return; }
       document.getElementById("login").style.display = "none";
+      document.getElementById("chat-guide").style.display = "none";
       const f = document.getElementById("chat");
       f.src = d.url;
       f.style.display = "block";
-      document.getElementById("logout").style.display = "inline-block";
+      document.getElementById("logout").style.display = "inline-flex";
     } catch (e) {
       err.textContent = "Error: " + e.message;
       console.error(e);
@@ -79,7 +127,9 @@
     f.style.display = "none";
     document.getElementById("logout").style.display = "none";
     document.getElementById("login").style.display = "block";
+    document.getElementById("chat-guide").style.display = "block";
     document.getElementById("p").value = "";
+    document.getElementById("err").textContent = "";
   };
 </script>
 </body>

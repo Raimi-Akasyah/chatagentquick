@@ -1,10 +1,10 @@
-# Company Assistant Portal
+# E-Tanya
 
 A static front-end portal built with HTML, CSS, and vanilla JavaScript. The login and embed URL are provided by the portal's AWS Lambda Function URL.
 
 ## Open locally
 
-Open `index.html` in a modern browser. It redirects to `chat.html`, where the portal has one login flow and one logout button. `login.html` also redirects to the same page.
+Open `index.html` in a modern browser for the E-Tanya landing page. Select **Mulakan pertanyaan** to open the assistant and its single login flow. The legacy `login.html` route redirects to the same assistant page.
 
 The portal is static HTML, CSS, and vanilla JavaScript; no build step is required.
 
