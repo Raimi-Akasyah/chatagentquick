@@ -93,6 +93,25 @@ a {
   margin: 48px auto;
 }
 
+.portal-main {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.portal-main .page-heading {
+  width: 100%;
+}
+
+.portal-main .login-card {
+  width: min(100%, 480px);
+}
+
+.portal-main .chat-frame {
+  height: 72vh;
+  min-height: 700px;
+}
+
 .welcome-card {
   padding: 48px;
   border: 1px solid var(--color-border);
@@ -323,6 +342,10 @@ input:focus-visible {
   .page-container {
     width: calc(100% - 32px);
     margin: 30px auto;
+  }
+
+  .portal-main {
+    gap: 20px;
   }
 
   .welcome-card {

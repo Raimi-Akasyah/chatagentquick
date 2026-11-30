@@ -3,26 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Pintar</title>
-<style>
-  body { margin:0; font-family: system-ui, sans-serif; background:#f4f4f8; }
-  #login { max-width:340px; margin:12vh auto; background:#fff; padding:28px; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,.08); }
-  input, button { width:100%; padding:10px; margin:6px 0; box-sizing:border-box; border-radius:8px; border:1px solid #ccc; font-size:15px; }
-  button { background:#4b2bd6; color:#fff; border:none; cursor:pointer; }
-  #err { color:#c00; min-height:20px; }
-  #chat { display:none; width:100%; height:100vh; border:0; }
-</style>
+<title>AI Pintar | Company Assistant Portal</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="login">
-    <h2>Log masuk</h2>
-    <input id="u" placeholder="Nama pengguna">
-    <input id="p" type="password" placeholder="Kata laluan">
-    <button id="btn">Masuk</button>
-    <div id="err"></div>
-  </div>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigasi portal">
+      <span class="brand">Company Assistant Portal</span>
+      <div class="nav-content">
+        <span class="user-email">AI Pintar Sidang</span>
+        <button id="logout" class="button button-outline button-small" type="button" style="display:none">Log keluar</button>
+      </div>
+    </nav>
+  </header>
 
-  <iframe id="chat" title="AI Pintar" allow="clipboard-read; clipboard-write; microphone"></iframe>
+  <main class="page-container portal-main">
+    <div class="page-heading">
+      <p class="eyebrow">Pembantu syarikat</p>
+      <h1>AI Pintar Sidang</h1>
+      <p class="text-muted">Log masuk untuk meneruskan perbualan dengan pembantu anda.</p>
+    </div>
+
+    <section id="login" class="login-card">
+      <p class="eyebrow">Selamat datang</p>
+      <h1>Log masuk</h1>
+      <p class="text-muted">Gunakan akaun demo portal anda untuk membuka chat.</p>
+      <div class="form-field">
+        <label for="u">Nama pengguna</label>
+        <input id="u" autocomplete="username" placeholder="Nama pengguna">
+      </div>
+      <div class="form-field">
+        <label for="p">Kata laluan</label>
+        <input id="p" type="password" autocomplete="current-password" placeholder="Kata laluan">
+      </div>
+      <p id="err" class="form-error" role="alert" aria-live="polite"></p>
+      <button id="btn" class="button button-full" type="button">Masuk</button>
+    </section>
+
+    <iframe id="chat" class="chat-frame" title="AI Pintar" allow="clipboard-read; clipboard-write; microphone" style="display:none"></iframe>
+  </main>
 
 <script>
   const API_URL = "https://klhjbosncgqt7cny7sya4pj5aq0mrhjz.lambda-url.ap-southeast-2.on.aws/";
@@ -45,6 +64,7 @@
       const f = document.getElementById("chat");
       f.src = d.url;
       f.style.display = "block";
+      document.getElementById("logout").style.display = "inline-block";
     } catch (e) {
       err.textContent = "Error: " + e.message;
       console.error(e);
@@ -53,6 +73,14 @@
 
   document.getElementById("btn").onclick = login;
   document.getElementById("p").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+  document.getElementById("logout").onclick = () => {
+    const f = document.getElementById("chat");
+    f.src = "about:blank";
+    f.style.display = "none";
+    document.getElementById("logout").style.display = "none";
+    document.getElementById("login").style.display = "block";
+    document.getElementById("p").value = "";
+  };
 </script>
 </body>
 </html>

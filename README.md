@@ -1,30 +1,17 @@
 # Company Assistant Portal
 
-A static front-end proof of concept built with HTML, CSS, and vanilla JavaScript. No server, build step, external library, or backend is required.
+A static front-end portal built with HTML, CSS, and vanilla JavaScript. The login and embed URL are provided by the portal's AWS Lambda Function URL.
 
 ## Open locally
 
-1. Open the project folder containing `login.html`.
-2. Open `login.html` in a modern web browser.
-3. Sign in with the demo credentials below.
+Open `index.html` in a modern browser. It redirects to `chat.html`, where the portal has one login flow and one logout button. `login.html` also redirects to the same page.
 
-The portal uses browser `localStorage`, so it works when opened directly as local files in common modern browsers.
+The portal is static HTML, CSS, and vanilla JavaScript; no build step is required.
 
-## Demo login
+## Login and logout
 
-- **Email:** `demo@example.com`
-- **Password:** `Demo1234!`
+The login form sends the portal's demo username and password to the configured AWS Lambda Function URL over HTTPS. The Lambda validates the demo login and returns the Quick chat embed URL. Use the demo credentials configured for the Lambda; AWS or Quick credentials are not used in the portal.
 
-This is demo-only authentication. The signed-in email is stored as `loggedInUser` in `localStorage`; the password is not stored. The demo credentials are visible in the client-side JavaScript. This is not secure authentication and must not be used in production.
+Logout closes the iframe and clears the password field. The Quick session itself remains active until its configured expiry; a new login requests a new embed URL.
 
-## Add the Amazon Quick chat embed
-
-In `chat.html`, locate the marked placeholder inside the chat container:
-
-```html
-<!-- PASTE AMAZON QUICK CHAT AGENT EMBED CODE HERE -->
-```
-
-The iframe in `chat.html` uses the Amazon Quick embed snippet provided for AI Pintar Sidang. A direct link is also available below the frame as a fallback. The portal URL must be whitelisted manually in Amazon Quick.
-
-If you receive updated embed code, replace the iframe inside the marked placeholder area.
+The portal domain must be whitelisted manually in the Amazon Quick allowed embedding domains.
