@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat | Company Assistant Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/chat.js" defer></script>
+</head>
+<body data-protected="true">
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="index.html">Company Assistant Portal</a>
+      <div class="nav-content">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link active" href="chat.html" aria-current="page">Chat</a>
+        </div>
+        <div class="user-actions">
+          <span class="user-email" data-user-email></span>
+          <button class="button button-outline button-small" type="button" data-logout>Logout</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <div class="page-heading">
+      <p class="eyebrow">Assistant</p>
+      <h1>Amazon Quick Chat Agent</h1>
+      <p class="text-muted">Your company assistant will be available in the space below.</p>
+    </div>
+
+    <section id="chat-placeholder" class="chat-container" aria-label="Chat agent">
+      <!-- PASTE AMAZON QUICK CHAT AGENT EMBED CODE HERE -->
+      <iframe
+        class="chat-frame"
+        src="https://ap-southeast-2.quicksight.aws.amazon.com/sn/account/Parlimen-AI/embed/share/accounts/497511975569/chatagents/d61a06e0-7e63-49e3-97db-058fcdd5189e"
+        title="AI Pintar Sidang"
+        width="100%"
+        height="700"
+        loading="lazy"
+        allow="clipboard-read https://ap-southeast-2.quicksight.aws.amazon.com; clipboard-write https://ap-southeast-2.quicksight.aws.amazon.com; geolocation; microphone; camera"
+      ></iframe>
+      <p class="placeholder-message">
+        If the chat does not appear in the frame, try opening it directly:
+        <a href="https://ap-southeast-2.quicksight.aws.amazon.com/sn/account/Parlimen-AI/embed/share/accounts/497511975569/chatagents/d61a06e0-7e63-49e3-97db-058fcdd5189e" target="_blank" rel="noopener noreferrer">Chat with AI Pintar Sidang</a>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
