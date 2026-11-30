@@ -46,7 +46,8 @@
       f.src = d.url;
       f.style.display = "block";
     } catch (e) {
-      err.textContent = "Tak dapat hubungi server";
+      err.textContent = "Error: " + e.message;
+      console.error(e);
     }
   }
 
