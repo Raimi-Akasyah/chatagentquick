@@ -66,12 +66,6 @@
         <h1 id="page-title" class="sr-only">Pembantu AI e-Tanya</h1>
         <section id="chat-view" class="chat-card" aria-label="Perbualan dengan Pembantu AI e-Tanya">
           <div id="chat" class="chat-frame" role="region" aria-label="Ruang perbualan AI"></div>
-          <form id="chat-prompt-form" class="chat-prompt-form">
-            <label class="sr-only" for="chat-prompt">Tulis pertanyaan untuk Pembantu AI e-Tanya</label>
-            <textarea id="chat-prompt" rows="1" maxlength="2000" aria-describedby="chat-prompt-privacy" placeholder="Tulis pertanyaan Parlimen..." disabled></textarea>
-            <span id="chat-prompt-privacy" class="sr-only">Jangan masukkan maklumat sulit.</span>
-            <button id="chat-prompt-submit" class="btn-primary" type="submit" disabled>Hantar</button>
-          </form>
           <p id="prompt-status" class="status" aria-live="polite">Sedang memuatkan ruang perbualan...</p>
         </section>
         <section id="guide-view" class="guide-view" aria-labelledby="guide-title" hidden>
@@ -92,18 +86,25 @@
               <span class="guide-step" aria-hidden="true">2</span>
               <div>
                 <h3>Hantar pertanyaan</h3>
-                <p>Taip dalam ruangan di bawah chat dan tekan <strong>Enter</strong> untuk menghantar. Gunakan <strong>Shift + Enter</strong> untuk baris baharu.</p>
+                <p>Taip dalam ruangan mesej di bahagian bawah chat dan tekan <strong>Enter</strong> untuk menghantar. Gunakan <strong>Shift + Enter</strong> untuk baris baharu.</p>
               </div>
             </article>
             <article class="guide-card">
               <span class="guide-step" aria-hidden="true">3</span>
               <div>
-                <h3>Gunakan cadangan prompt</h3>
-                <p>Pilih cadangan dalam panel Cadangan Prompt untuk terus menghantarnya kepada agent. Cadangan susulan mengambil kira pertanyaan yang dihantar dalam sesi pelayar ini.</p>
+                <h3>Lampirkan fail atau cari di web</h3>
+                <p>Gunakan ikon lampiran dalam ruangan mesej untuk menambah fail. Pilih carian web jika anda mahu agent mencari maklumat di web.</p>
               </div>
             </article>
             <article class="guide-card">
               <span class="guide-step" aria-hidden="true">4</span>
+              <div>
+                <h3>Gunakan cadangan prompt</h3>
+                <p>Pilih cadangan dalam panel Cadangan Prompt untuk terus menghantarnya kepada agent. Cadangan susulan dikemas kini apabila anda menghantar cadangan melalui panel ini.</p>
+              </div>
+            </article>
+            <article class="guide-card">
+              <span class="guide-step" aria-hidden="true">5</span>
               <div>
                 <h3>Perkemas dan semak draf</h3>
                 <p>Minta agent memperkemas susunan atau bahasa pertanyaan. Semak semula nama, tarikh, angka dan fakta dengan sumber rasmi sebelum menggunakan draf.</p>
@@ -119,7 +120,7 @@
         <section class="card">
           <h2><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Pautan Pantas</h2>
           <h3 class="prompt-title">Cadangan Prompt</h3>
-          <p id="prompt-hint" class="sub">Cadangan susulan akan menyesuaikan diri berdasarkan pertanyaan dalam sesi ini.</p>
+          <p id="prompt-hint" class="sub">Pilih cadangan untuk memulakan. Susulan ikut cadangan terakhir yang dihantar melalui panel ini; mesej ditaip dalam chat tidak dapat dibaca oleh portal.</p>
           <div id="prompt-list" class="prompt-list" aria-live="polite"></div>
         </section>
       </aside>
@@ -132,9 +133,6 @@
 <script>
   const promptStatus = document.getElementById("prompt-status");
   const chatContainer = document.getElementById("chat");
-  const promptForm = document.getElementById("chat-prompt-form");
-  const promptInput = document.getElementById("chat-prompt");
-  const promptSubmit = document.getElementById("chat-prompt-submit");
   const promptList = document.getElementById("prompt-list");
   const promptHint = document.getElementById("prompt-hint");
   const workspace = document.getElementById("workspace");
@@ -198,8 +196,6 @@
     document.querySelectorAll("[data-prompt]").forEach((button) => {
       button.disabled = !enabled;
     });
-    promptInput.disabled = !enabled;
-    promptSubmit.disabled = !enabled;
   }
 
   function getRecentQueries() {
@@ -245,7 +241,7 @@
     const previousQuery = getRecentQueries()[0];
 
     if (!previousQuery) {
-      promptHint.textContent = "Pilih cadangan umum atau hantar pertanyaan untuk mendapatkan lima susulan yang berkaitan.";
+      promptHint.textContent = "Pilih cadangan untuk memulakan. Susulan ikut cadangan terakhir yang dihantar melalui panel ini; mesej ditaip dalam chat tidak dapat dibaca oleh portal.";
       [
         ["Rangka soalan lisan", "Bantu saya merangka soalan lisan Dewan Rakyat mengenai isu yang saya nyatakan. Tanya butiran yang diperlukan sebelum menyediakan draf."],
         ["Rangka soalan bertulis", "Bantu saya merangka soalan bukan lisan untuk mendapatkan maklumat terperinci tentang isu atau program kerajaan yang saya nyatakan."],
@@ -306,7 +302,9 @@
           fixedAgentId: "279e6e5c-223a-4eaa-873e-be3a551c9145"
         },
         promptOptions: {
-          showPromptArea: false,
+          allowFileAttachments: true,
+          showWebSearch: true,
+          showPromptArea: true,
           showChatHistory: true,
           initialPrompt: "Mulakan perbualan dengan ucapan ringkas dalam Bahasa Melayu kepada Ahli Parlimen. Perkenalkan Pembantu AI e-Tanya dan ajak YB berkongsi isu yang ingin dibantu untuk digubal sebagai pertanyaan Parlimen.",
           showInitialPromptMessage: false
@@ -316,7 +314,7 @@
             chatReady = true;
             setPromptsEnabled(true);
             updateSuggestedPrompts();
-            promptStatus.textContent = "Pilih pautan pantas atau masukkan pertanyaan dalam ruangan di bawah.";
+            promptStatus.textContent = "Taip mesej dalam ruangan chat. Anda juga boleh lampirkan fail atau gunakan carian web.";
           } else if (messageEvent.eventName === "ERROR_OCCURRED") {
             chatFailed = true;
             chatReady = false;
@@ -330,7 +328,7 @@
         chatReady = true;
         setPromptsEnabled(true);
         updateSuggestedPrompts();
-        promptStatus.textContent = "Pilih pautan pantas atau masukkan pertanyaan dalam ruangan di bawah.";
+        promptStatus.textContent = "Taip mesej dalam ruangan chat. Anda juga boleh lampirkan fail atau gunakan carian web.";
       }
     } catch (error) {
       chatFailed = true;
@@ -373,28 +371,6 @@
       setPromptsEnabled(chatReady);
     }
   }
-
-  promptForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const prompt = promptInput.value.trim();
-    if (!prompt || promptSending) return;
-    if (await sendPrompt(prompt)) {
-      promptInput.value = "";
-      promptInput.style.height = "";
-    }
-  });
-
-  promptInput.addEventListener("input", () => {
-    promptInput.style.height = "auto";
-    promptInput.style.height = Math.min(promptInput.scrollHeight, 112) + "px";
-  });
-
-  promptInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
-      event.preventDefault();
-      promptForm.requestSubmit();
-    }
-  });
 
   /* Navigasi */
   navAssistant.addEventListener("click", () => showWorkspaceView("assistant"));
