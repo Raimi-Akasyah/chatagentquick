@@ -82,13 +82,21 @@
               <p>Dapatkan bantuan menggubal pertanyaan Parlimen yang berkualiti, relevan dan tidak berulang.</p>
             </div>
           </div>
-          <button id="new-question" class="btn-outline" type="button" title="Pergi ke kawalan chat baharu dalam panel Amazon Quick">
+          <button id="new-question" class="btn-outline" type="button" title="Pergi ke kawalan New Conversation dalam panel Amazon Quick">
             <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Pertanyaan Baharu
           </button>
         </div>
 
         <section class="chat-card" aria-label="Perbualan dengan Pembantu AI e-Tanya">
           <div id="chat" class="chat-frame" role="region" aria-label="Ruang perbualan AI"></div>
+          <form id="chat-prompt-form" class="chat-prompt-form">
+            <label class="sr-only" for="chat-prompt">Tulis pertanyaan untuk Pembantu AI e-Tanya</label>
+            <textarea id="chat-prompt" rows="2" maxlength="2000" placeholder="Tulis pertanyaan Parlimen..." disabled></textarea>
+            <div class="chat-prompt-actions">
+              <span>Jangan masukkan maklumat sulit.</span>
+              <button id="chat-prompt-submit" class="btn-primary" type="submit" disabled>Hantar pertanyaan</button>
+            </div>
+          </form>
           <p id="prompt-status" class="status" aria-live="polite">Sedang memuatkan ruang perbualan...</p>
         </section>
       </main>
@@ -97,29 +105,8 @@
         <section class="card">
           <h2><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Pautan Pantas</h2>
           <h3 class="prompt-title">Cadangan Prompt</h3>
-          <p class="sub">Pilih satu untuk terus menghantar pertanyaan kepada pembantu.</p>
-          <div class="prompt-list">
-            <button class="prompt-suggestion" type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan berhubung kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>
-              <strong>Kos sara hidup</strong>
-              <span>Apakah langkah Kerajaan dan hasil pelaksanaannya?</span>
-            </button>
-            <button class="prompt-suggestion" type="button" data-prompt="Apakah langkah Kerajaan untuk memastikan jaminan makanan dan kestabilan bekalan makanan?" disabled>
-              <strong>Keterjaminan makanan</strong>
-              <span>Apakah langkah untuk menjamin bekalan makanan?</span>
-            </button>
-            <button class="prompt-suggestion" type="button" data-prompt="Apakah sasaran dan kemajuan pelaksanaan peralihan tenaga di Malaysia?" disabled>
-              <strong>Peralihan tenaga</strong>
-              <span>Apakah sasaran dan kemajuan pelaksanaannya?</span>
-            </button>
-            <button class="prompt-suggestion" type="button" data-prompt="Apakah inisiatif terkini Kerajaan dalam meningkatkan akses dan mutu kesihatan awam?" disabled>
-              <strong>Kesihatan awam</strong>
-              <span>Apakah inisiatif untuk meningkatkan akses dan mutu kesihatan?</span>
-            </button>
-            <button class="prompt-suggestion" type="button" data-prompt="Apakah kemajuan pendigitalan perkhidmatan kerajaan dan bagaimana keberkesanannya diukur?" disabled>
-              <strong>Digitalisasi perkhidmatan kerajaan</strong>
-              <span>Bagaimanakah kemajuan dan keberkesanannya diukur?</span>
-            </button>
-          </div>
+          <p id="prompt-hint" class="sub">Cadangan susulan akan menyesuaikan diri berdasarkan pertanyaan dalam sesi ini.</p>
+          <div id="prompt-list" class="prompt-list" aria-live="polite"></div>
         </section>
       </aside>
     </div>
@@ -131,10 +118,16 @@
 <script>
   const promptStatus = document.getElementById("prompt-status");
   const chatContainer = document.getElementById("chat");
+  const promptForm = document.getElementById("chat-prompt-form");
+  const promptInput = document.getElementById("chat-prompt");
+  const promptSubmit = document.getElementById("chat-prompt-submit");
+  const promptList = document.getElementById("prompt-list");
+  const promptHint = document.getElementById("prompt-hint");
   const workspace = document.getElementById("workspace");
   const toast = document.getElementById("toast");
   const embedUrl = sessionStorage.getItem("etanyaEmbedUrl");
   const username = sessionStorage.getItem("etanyaUsername") || "Pengguna berdaftar";
+  const queryHistoryKey = "etanyaRecentQueries";
 
   sessionStorage.removeItem("etanyaEmbedUrl");
 
@@ -150,6 +143,7 @@
   let quickChatExperience = null;
   let chatReady = false;
   let chatFailed = false;
+  let promptSending = false;
   let toastTimer = null;
 
   function showToast(text) {
@@ -163,6 +157,82 @@
     document.querySelectorAll("[data-prompt]").forEach((button) => {
       button.disabled = !enabled;
     });
+    promptInput.disabled = !enabled;
+    promptSubmit.disabled = !enabled;
+  }
+
+  function getRecentQueries() {
+    const stored = sessionStorage.getItem(queryHistoryKey);
+    if (!stored) return [];
+
+    try {
+      const queries = JSON.parse(stored);
+      if (Array.isArray(queries) && queries.every((query) => typeof query === "string")) {
+        return queries;
+      }
+      throw new TypeError("Invalid recent query history.");
+    } catch (error) {
+      console.error("Could not read recent query history.", error);
+      sessionStorage.removeItem(queryHistoryKey);
+      return [];
+    }
+  }
+
+  function recordQuery(query) {
+    const queries = getRecentQueries().filter((item) => item !== query);
+    queries.unshift(query);
+    sessionStorage.setItem(queryHistoryKey, JSON.stringify(queries.slice(0, 5)));
+  }
+
+  function createSuggestion(title, prompt, summary) {
+    const button = document.createElement("button");
+    const heading = document.createElement("strong");
+    const description = document.createElement("span");
+    button.className = "prompt-suggestion";
+    button.type = "button";
+    button.dataset.prompt = prompt;
+    button.disabled = !chatReady || promptSending;
+    heading.textContent = title;
+    description.textContent = summary || prompt;
+    button.append(heading, description);
+    button.addEventListener("click", () => sendPrompt(prompt));
+    promptList.append(button);
+  }
+
+  function updateSuggestedPrompts() {
+    promptList.replaceChildren();
+    const previousQuery = getRecentQueries()[0];
+
+    if (!previousQuery) {
+      promptHint.textContent = "Pilih contoh atau hantar pertanyaan untuk menerima cadangan susulan yang berkaitan.";
+      [
+        ["Kos sara hidup", "Apakah langkah Kerajaan berkaitan kos sara hidup dan apakah hasil pelaksanaannya?"],
+        ["Keterjaminan makanan", "Apakah tindakan Kerajaan untuk menjamin bekalan dan kestabilan harga makanan?"],
+        ["Kesihatan awam", "Apakah inisiatif untuk meningkatkan akses dan mutu kesihatan awam?"]
+      ].forEach(([title, prompt]) => createSuggestion(title, prompt));
+      return;
+    }
+
+    const queryPreview = previousQuery.length > 80 ? previousQuery.slice(0, 77) + "..." : previousQuery;
+    promptHint.textContent = "Cadangan ini dibina daripada pertanyaan terdahulu: “" + queryPreview + "”";
+    const queryContext = previousQuery.length > 700 ? previousQuery.slice(0, 697) + "..." : previousQuery;
+    [
+      [
+        "Perkembangan dan pencapaian",
+        "Apakah perkembangan terkini, sasaran dan pencapaian Kerajaan berkaitan pertanyaan ini: " + queryContext,
+        "Semak perkembangan dan pencapaian bagi isu: “" + queryPreview + "”"
+      ],
+      [
+        "Pelaksanaan dan tanggungjawab",
+        "Kementerian manakah yang bertanggungjawab, dan apakah peruntukan serta garis masa bagi isu ini: " + queryContext,
+        "Kenal pasti kementerian dan peruntukan bagi isu: “" + queryPreview + "”"
+      ],
+      [
+        "Hasil dan tindakan susulan",
+        "Apakah hasil pelaksanaan, cabaran dan tindakan susulan berkaitan pertanyaan ini: " + queryContext,
+        "Teliti hasil dan langkah susulan bagi isu: “" + queryPreview + "”"
+      ]
+    ].forEach(([title, prompt, description]) => createSuggestion(title, prompt, description));
   }
 
   async function initializeChat(url) {
@@ -176,13 +246,11 @@
       quickChatExperience = await embeddingContext.embedQuickChat({
         url,
         container: chatContainer,
-        width: "111.12%",
-        height: "111.12%",
         className: "et-quickchat-embed-frame",
         withIframePlaceholder: true
       }, {
         promptOptions: {
-          showPromptArea: true,
+          showPromptArea: false,
           showChatHistory: true,
           initialPrompt: "Mulakan perbualan dengan ucapan ringkas dalam Bahasa Melayu kepada Ahli Parlimen. Perkenalkan Pembantu AI e-Tanya dan ajak YB berkongsi isu yang ingin dibantu untuk digubal sebagai pertanyaan Parlimen.",
           showInitialPromptMessage: false
@@ -191,7 +259,8 @@
           if (messageEvent.eventName === "CONTENT_LOADED") {
             chatReady = true;
             setPromptsEnabled(true);
-            promptStatus.textContent = "Pilih pautan pantas atau taip pertanyaan YB terus di ruang perbualan.";
+            updateSuggestedPrompts();
+            promptStatus.textContent = "Pilih pautan pantas atau masukkan pertanyaan dalam ruangan di bawah.";
           } else if (messageEvent.eventName === "ERROR_OCCURRED") {
             chatFailed = true;
             chatReady = false;
@@ -204,7 +273,8 @@
       if (!chatFailed) {
         chatReady = true;
         setPromptsEnabled(true);
-        promptStatus.textContent = "Pilih pautan pantas atau taip pertanyaan YB terus di ruang perbualan.";
+        updateSuggestedPrompts();
+        promptStatus.textContent = "Pilih pautan pantas atau masukkan pertanyaan dalam ruangan di bawah.";
       }
     } catch (error) {
       chatFailed = true;
@@ -217,34 +287,49 @@
   async function sendPrompt(prompt) {
     if (!chatReady || !quickChatExperience) {
       promptStatus.textContent = "Ruang perbualan masih dimuatkan. Sila cuba sebentar lagi.";
-      return;
+      return false;
     }
 
+    promptSending = true;
     setPromptsEnabled(false);
     promptStatus.textContent = "Menghantar pertanyaan...";
     try {
       const response = await quickChatExperience.sendPrompt(prompt);
       if (!response.success) {
         promptStatus.textContent = response.error || "Pertanyaan tidak dapat dihantar. Sila cuba lagi.";
-        return;
+        return false;
       }
-      promptStatus.textContent = "Pertanyaan dihantar kepada Pembantu AI e-Tanya.";
+      try {
+        recordQuery(prompt);
+        updateSuggestedPrompts();
+        promptStatus.textContent = "Pertanyaan dihantar kepada Pembantu AI e-Tanya.";
+      } catch (error) {
+        console.error("The prompt was sent, but its history could not be saved.", error);
+        promptStatus.textContent = "Pertanyaan dihantar, tetapi sejarah cadangan tidak dapat disimpan.";
+      }
+      return true;
     } catch (error) {
       promptStatus.textContent = "Pertanyaan tidak dapat dihantar. Sila cuba lagi.";
       console.error(error);
+      return false;
     } finally {
+      promptSending = false;
       setPromptsEnabled(chatReady);
     }
   }
 
-  document.querySelectorAll("[data-prompt]").forEach((button) => {
-    button.addEventListener("click", () => sendPrompt(button.dataset.prompt));
+  promptForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const prompt = promptInput.value.trim();
+    if (!prompt || promptSending) return;
+    if (await sendPrompt(prompt)) promptInput.value = "";
   });
 
   document.getElementById("new-question").addEventListener("click", () => {
-    promptStatus.textContent = "Gunakan kawalan chat baharu dalam panel Amazon Quick. Sesi log masuk anda kekal aktif.";
+    promptStatus.textContent = "Pilih “New Conversation” pada bahagian atas panel Amazon Quick. SDK belum menyediakan tindakan mula-chat baharu dari luar panel.";
     chatContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-    showToast("Pilih chat baharu dalam menu perbualan Amazon Quick.");
+    const frame = chatContainer.querySelector("iframe");
+    if (frame) frame.focus({ preventScroll: true });
   });
 
   /* Navigasi */
@@ -252,7 +337,8 @@
     item.addEventListener("click", () => showToast(item.dataset.soon + " belum tersedia dalam versi ini."));
   });
   document.getElementById("nav-quick-links").addEventListener("click", () => {
-    const firstPrompt = document.querySelector("#rail .prompt-suggestion");
+    const firstPrompt = document.querySelector("#prompt-list .prompt-suggestion");
+    if (!firstPrompt) return;
     firstPrompt.scrollIntoView({ behavior: "smooth", block: "center" });
     firstPrompt.focus({ preventScroll: true });
   });
@@ -286,6 +372,7 @@
       }
     }
     sessionStorage.removeItem("etanyaUsername");
+    sessionStorage.removeItem(queryHistoryKey);
     window.location.replace("login.html");
   });
 </script>

@@ -18,14 +18,14 @@ The portal domain must be whitelisted manually in the Amazon Quick allowed embed
 
 ## Quick Chat behaviour
 
-The assistant workspace uses the official Amazon QuickSight Embedding SDK. On load, `initialPrompt` asks the agent to greet the user in Malay; `showInitialPromptMessage: false` hides that setup prompt from the conversation. The Pautan Pantas buttons send parliamentary-topic prompts directly into the embedded Quick chat.
+The assistant workspace uses the official Amazon QuickSight Embedding SDK. On load, `initialPrompt` asks the agent to greet the user in Malay; `showInitialPromptMessage: false` hides that setup prompt from the conversation. The portal provides its own prompt field and sends both typed questions and Pautan Pantas suggestions through the SDK's `sendPrompt` method. Successfully sent questions are kept in `sessionStorage` for the current browser session and used to create parliamentary follow-up suggestions. They are cleared on logout.
 
-The SDK version in use does not expose a method to start a new Quick Chat conversation in-place. Chat history controls are enabled in the embedded panel; Pertanyaan Baharu keeps the current login active and points the user to the panel's native new-chat control.
+Chat history controls are enabled in the embedded panel. The SDK version in use exposes `sendPrompt` for Quick Chat but no public method to start a new conversation in-place. Use the panel's native **New Conversation** control; the portal's Pertanyaan Baharu button scrolls to and focuses the embedded panel without ending the login session.
 
 ## Reka bentuk (log masuk + chat)
 
 - Gaya visual mengikut mockup e-Tanya: navy, emas, biru lembut. Font Geist (Google Fonts).
 - `img/parlimen-logo.svg` ialah pemegang tempat. Gantikan dengan logo rasmi Parlimen Malaysia (nama fail sama, atau tukar `src` dalam `login.html` dan `chat.html`).
 - Latar log masuk menggunakan foto `parlimen-tower-clock-2560x1440.jpg.jpeg` pada kelegapan penuh dengan gradien biru lembut di langit.
-- Chat Quick dipaparkan pada skala 90% dalam bingkai yang lebih luas supaya lebih banyak respons dapat dilihat.
+- Chat Quick menggunakan keseluruhan bingkai yang lebih tinggi, tanpa penskalaan iframe, supaya respons lebih mudah dibaca.
 - Menu sisi selain Pembantu AI dan Pautan Pantas belum ada halaman; klik memaparkan mesej "belum tersedia".
