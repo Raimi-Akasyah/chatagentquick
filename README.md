@@ -22,7 +22,7 @@ The assistant workspace uses the official Amazon QuickSight Embedding SDK. On lo
 
 Chat history controls are enabled in the embedded panel. Start a new conversation with the panel's native **New Conversation** control; the portal does not provide a separate button because the SDK version in use has no public in-place new-conversation method.
 
-The browser receives the Quick Chat embed URL from the login Lambda and does not set `agentOptions.fixedAgentId`. Therefore the front end alone cannot verify which Quick agent the Lambda URL targets. The visible `UNKNOWN` assistant label is not an agent identity; to lock the embed to a specific agent, configure its verified agent ID in the embed configuration and confirm it in Quick administration.
+The browser receives the Quick Chat embed URL from the login Lambda. The embedding SDK sets `agentOptions.fixedAgentId` to the e-Tanya agent ID so the chat is locked to that agent. The Lambda-generated embed URL and Quick account must have permission to access this agent; if not, Quick Chat may fail to load. Verify the agent ID and embedding permissions in Quick administration. The visible `UNKNOWN` assistant label is not an agent identity.
 
 ## Reka bentuk (log masuk + chat)
 
