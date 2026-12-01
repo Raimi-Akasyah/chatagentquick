@@ -100,12 +100,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .login-bg {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(90deg, rgba(8, 31, 69, .95) 0%, rgba(11, 42, 86, .80) 36%, rgba(11, 42, 86, .08) 68%),
-    linear-gradient(180deg, rgba(8, 31, 69, 0) 55%, rgba(8, 31, 69, .75) 100%),
-    /* Nak guna foto sebenar? Letak fail img/parlimen.jpg dan buang komen di bawah.
-    url("../img/parlimen.jpg") right bottom / cover no-repeat, */
-    url("../img/parlimen-illustration.svg") right 2% bottom 0 / auto 88% no-repeat,
-    radial-gradient(900px 500px at 82% 12%, rgba(120, 170, 235, .45), transparent 70%),
+    linear-gradient(90deg, rgba(8, 31, 69, .78) 0%, rgba(11, 42, 86, .64) 48%, rgba(11, 42, 86, .52) 100%),
+    linear-gradient(180deg, rgba(8, 31, 69, .20) 0%, rgba(8, 31, 69, .48) 100%),
+    url("../parlimen-tower-clock-2560x1440.jpg.jpeg") center / cover no-repeat,
     linear-gradient(180deg, #2c66b3 0%, #17457f 52%, #0d2d5c 100%);
 }
 .login-top { padding: 28px clamp(20px, 6vw, 96px) 0; }
@@ -202,9 +199,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 900px) {
   .login-bg {
     background:
-      linear-gradient(90deg, rgba(8, 31, 69, .88) 0%, rgba(8, 31, 69, .35) 62%, rgba(8, 31, 69, .1) 100%),
-      linear-gradient(180deg, rgba(8, 31, 69, .2) 0%, rgba(8, 31, 69, .1) 45%, rgba(8, 31, 69, .85) 100%),
-      url("../img/parlimen-illustration.svg") right -170px top 64px / auto 60% no-repeat,
+      linear-gradient(90deg, rgba(8, 31, 69, .82) 0%, rgba(8, 31, 69, .64) 62%, rgba(8, 31, 69, .52) 100%),
+      linear-gradient(180deg, rgba(8, 31, 69, .20) 0%, rgba(8, 31, 69, .25) 45%, rgba(8, 31, 69, .78) 100%),
+      url("../parlimen-tower-clock-2560x1440.jpg.jpeg") left top / auto 60% no-repeat,
       linear-gradient(180deg, #2c66b3 0%, #17457f 52%, #0d2d5c 100%);
   }
   .lockup-app small { display: none; }
@@ -316,31 +313,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   overflow: hidden;
 }
 
-/* Mesej alu-aluan */
-.welcome {
-  display: flex; gap: 12px; align-items: flex-start;
-  padding: 12px 16px; border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--blue-50), #fff);
-}
-.bot-avatar {
-  flex: none; width: 36px; height: 36px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--navy-900);
-}
-.bot-avatar img { width: 22px; height: 22px; display: block; }
-.bubble {
-  flex: 1; max-width: 560px;
-  background: var(--blue-100); border-radius: 4px 14px 14px 14px;
-  padding: 12px 16px; font-size: .88rem; line-height: 1.45;
-}
-.bubble ul { margin: 6px 0 8px; display: grid; gap: 4px; }
-.bubble li { display: flex; gap: 8px; align-items: flex-start; }
-.bubble li .icon { width: 16px; height: 16px; margin-top: 3px; color: var(--green-ink); }
-.welcome-close {
-  flex: none; width: 32px; height: 32px; display: grid; place-items: center;
-  background: none; border: 0; border-radius: 50%; color: var(--ink-3); font-size: 1.3rem; line-height: 1;
-}
-.welcome-close:hover { background: var(--blue-100); color: var(--ink); }
-
 .chat-frame { flex: 1; min-height: 420px; position: relative; }
 .et-quickchat-embed-frame { width: 100%; height: 100%; border: 0; display: block; }
 
@@ -369,15 +341,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .chip:hover:not(:disabled) { background: var(--primary); color: #fff; }
 .chip:disabled { opacity: .55; cursor: not-allowed; }
-
-.quick-links li + li { border-top: 1px solid var(--line); }
-.quick-links a {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 11px 2px; font-size: .9rem; font-weight: 500; text-decoration: none;
-}
-.quick-links a:hover { color: var(--primary); }
-.quick-links .icon { width: 15px; height: 15px; color: var(--ink-3); }
-.card h2 .icon.link-ic { color: var(--navy-700); }
 
 /* Toast */
 .toast {
