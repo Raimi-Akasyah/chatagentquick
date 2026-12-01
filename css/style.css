@@ -100,7 +100,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .login-bg {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgba(36, 111, 190, .62) 0%, rgba(54, 127, 198, .48) 32%, rgba(72, 139, 199, .16) 52%, transparent 68%),
+    radial-gradient(ellipse 52% 70% at 96% 8%, rgba(36, 111, 190, .62) 0%, rgba(54, 127, 198, .40) 58%, transparent 100%),
     url("../parlimen-tower-clock-2560x1440.jpg.jpeg") center / cover no-repeat;
 }
 .login-top .lockup { color: #fff; text-shadow: 0 1px 5px rgba(4, 23, 48, .8); }
