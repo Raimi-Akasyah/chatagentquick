@@ -120,7 +120,6 @@
         <section class="card">
           <h2><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Pautan Pantas</h2>
           <h3 class="prompt-title">Cadangan Prompt</h3>
-          <p id="prompt-hint" class="sub">Pilih cadangan untuk memulakan. Susulan ikut cadangan terakhir yang dihantar melalui panel ini; mesej ditaip dalam chat tidak dapat dibaca oleh portal.</p>
           <div id="prompt-list" class="prompt-list" aria-live="polite"></div>
         </section>
       </aside>
@@ -134,7 +133,6 @@
   const promptStatus = document.getElementById("prompt-status");
   const chatContainer = document.getElementById("chat");
   const promptList = document.getElementById("prompt-list");
-  const promptHint = document.getElementById("prompt-hint");
   const workspace = document.getElementById("workspace");
   const toast = document.getElementById("toast");
   const bodyLayout = document.querySelector(".body");
@@ -241,7 +239,6 @@
     const previousQuery = getRecentQueries()[0];
 
     if (!previousQuery) {
-      promptHint.textContent = "Pilih cadangan untuk memulakan. Susulan ikut cadangan terakhir yang dihantar melalui panel ini; mesej ditaip dalam chat tidak dapat dibaca oleh portal.";
       [
         ["Rangka soalan lisan", "Bantu saya merangka soalan lisan Dewan Rakyat mengenai isu yang saya nyatakan. Tanya butiran yang diperlukan sebelum menyediakan draf."],
         ["Rangka soalan bertulis", "Bantu saya merangka soalan bukan lisan untuk mendapatkan maklumat terperinci tentang isu atau program kerajaan yang saya nyatakan."],
@@ -253,7 +250,6 @@
     }
 
     const queryPreview = previousQuery.length > 80 ? previousQuery.slice(0, 77) + "..." : previousQuery;
-    promptHint.textContent = "Lima cadangan ini mengikuti pertanyaan terkini: “" + queryPreview + "”";
     const queryContext = previousQuery.length > 700 ? previousQuery.slice(0, 697) + "..." : previousQuery;
     [
       [
