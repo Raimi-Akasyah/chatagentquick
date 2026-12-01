@@ -18,7 +18,7 @@ The portal domain must be whitelisted manually in the Amazon Quick allowed embed
 
 ## Quick Chat behaviour
 
-The assistant workspace uses the official Amazon QuickSight Embedding SDK. On load, `initialPrompt` asks the agent to greet the user in Malay; `showInitialPromptMessage: false` hides that setup prompt from the conversation. The portal provides its own prompt field and sends both typed questions and Pautan Pantas suggestions through the SDK's `sendPrompt` method. Successfully sent questions are kept in `sessionStorage` for the current browser session and used to create parliamentary follow-up suggestions. They are cleared on logout.
+The assistant workspace uses the official Amazon QuickSight Embedding SDK. On load, `initialPrompt` asks the agent to greet the user in Malay; `showInitialPromptMessage: false` hides that setup prompt from the conversation. The portal provides its own prompt field and sends both typed questions and Pautan Pantas suggestions through the SDK's `sendPrompt` method. Before the first user question it shows five universal suggestions. After each successfully sent question, it replaces them with five follow-up suggestions populated from the latest submitted prompt. Suggestions use client-side templates; the embedded agent's response is not read by the portal. Query history is kept in `sessionStorage` for the current browser session and cleared on logout.
 
 Chat history controls are enabled in the embedded panel. Start a new conversation with the panel's native **New Conversation** control; the portal does not provide a separate button because the SDK version in use has no public in-place new-conversation method.
 

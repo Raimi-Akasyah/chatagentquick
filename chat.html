@@ -245,33 +245,45 @@
     const previousQuery = getRecentQueries()[0];
 
     if (!previousQuery) {
-      promptHint.textContent = "Pilih contoh atau hantar pertanyaan untuk menerima cadangan susulan yang berkaitan.";
+      promptHint.textContent = "Pilih cadangan umum atau hantar pertanyaan untuk mendapatkan lima susulan yang berkaitan.";
       [
-        ["Kos sara hidup", "Apakah langkah Kerajaan berkaitan kos sara hidup dan apakah hasil pelaksanaannya?"],
-        ["Keterjaminan makanan", "Apakah tindakan Kerajaan untuk menjamin bekalan dan kestabilan harga makanan?"],
-        ["Kesihatan awam", "Apakah inisiatif untuk meningkatkan akses dan mutu kesihatan awam?"]
+        ["Rangka soalan lisan", "Bantu saya merangka soalan lisan Dewan Rakyat mengenai isu yang saya nyatakan. Tanya butiran yang diperlukan sebelum menyediakan draf."],
+        ["Rangka soalan bertulis", "Bantu saya merangka soalan bukan lisan untuk mendapatkan maklumat terperinci tentang isu atau program kerajaan yang saya nyatakan."],
+        ["Semak rekod Parlimen", "Semak sama ada isu yang saya nyatakan pernah dibangkitkan di Parlimen dan ringkaskan rekod berkaitan."],
+        ["Teliti pelaksanaan", "Bantu saya meneliti status pelaksanaan, kemajuan dan cabaran bagi program kerajaan yang saya nyatakan."],
+        ["Perkemas draf soalan", "Saya akan tampal draf soalan Parlimen. Bantu saya memperkemasnya supaya jelas, ringkas dan mengekalkan maksud asal."]
       ].forEach(([title, prompt]) => createSuggestion(title, prompt));
       return;
     }
 
     const queryPreview = previousQuery.length > 80 ? previousQuery.slice(0, 77) + "..." : previousQuery;
-    promptHint.textContent = "Cadangan ini dibina daripada pertanyaan terdahulu: “" + queryPreview + "”";
+    promptHint.textContent = "Lima cadangan ini mengikuti pertanyaan terkini: “" + queryPreview + "”";
     const queryContext = previousQuery.length > 700 ? previousQuery.slice(0, 697) + "..." : previousQuery;
     [
       [
-        "Perkembangan dan pencapaian",
-        "Apakah perkembangan terkini, sasaran dan pencapaian Kerajaan berkaitan pertanyaan ini: " + queryContext,
-        "Semak perkembangan dan pencapaian bagi isu: “" + queryPreview + "”"
+        "Rekod dan jawapan terdahulu",
+        "Semak bagaimana isu ini pernah dibangkitkan di Parlimen: " + queryContext + ". Jika ada rekod, ringkaskan jawapan kerajaan yang berkaitan.",
+        "Cari rekod terdahulu berkaitan: “" + queryPreview + "”"
       ],
       [
-        "Pelaksanaan dan tanggungjawab",
-        "Kementerian manakah yang bertanggungjawab, dan apakah peruntukan serta garis masa bagi isu ini: " + queryContext,
-        "Kenal pasti kementerian dan peruntukan bagi isu: “" + queryPreview + "”"
+        "Rangka soalan Parlimen",
+        "Berdasarkan isu ini: " + queryContext + ", sediakan beberapa versi soalan Parlimen dengan sudut yang berbeza. Gunakan butiran yang telah saya berikan dan tanya hanya jika maklumat penting masih tiada.",
+        "Bina draf soalan daripada isu: “" + queryPreview + "”"
       ],
       [
-        "Hasil dan tindakan susulan",
-        "Apakah hasil pelaksanaan, cabaran dan tindakan susulan berkaitan pertanyaan ini: " + queryContext,
-        "Teliti hasil dan langkah susulan bagi isu: “" + queryPreview + "”"
+        "Fokus kawasan saya",
+        "Berdasarkan isu ini: " + queryContext + ", bantu saya melihat kesan atau tindakan berkaitan kawasan saya. Gunakan kawasan yang telah saya sebut; jika belum, tanya kawasan saya terlebih dahulu.",
+        "Teliti kaitan isu dengan kawasan bagi: “" + queryPreview + "”"
+      ],
+      [
+        "Pelaksanaan dan hasil",
+        "Bagi isu ini: " + queryContext + ", bantu saya meneliti status pelaksanaan, hasil yang boleh diukur dan cara kemajuan dipantau.",
+        "Semak pelaksanaan isu: “" + queryPreview + "”"
+      ],
+      [
+        "Soalan susulan",
+        "Berdasarkan isu ini dan konteks perbualan: " + queryContext + ", cadangkan soalan susulan yang menguji komitmen, garis masa atau tindakan seterusnya tanpa mengulang perkara yang telah dibincangkan.",
+        "Sediakan langkah susulan untuk isu: “" + queryPreview + "”"
       ]
     ].forEach(([title, prompt, description]) => createSuggestion(title, prompt, description));
   }
