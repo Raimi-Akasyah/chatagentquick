@@ -27,7 +27,7 @@ The browser receives the Quick Chat embed URL from the login Lambda and does not
 ## Reka bentuk (log masuk + chat)
 
 - Gaya visual mengikut mockup e-Tanya: navy, emas, biru lembut. Font Geist (Google Fonts).
-- `img/parlimen-logo.svg` ialah pemegang tempat. Gantikan dengan logo rasmi Parlimen Malaysia (nama fail sama, atau tukar `src` dalam `login.html` dan `chat.html`).
+- `Coat_of_arms_of_Malaysia.svg` ialah jata negara, manakala `Parliament_Of_Malaysia.svg.webp` ialah logo Parlimen. Kedua-duanya digunakan dalam lockup halaman log masuk dan chat.
 - Latar log masuk menggunakan foto `parlimen-tower-clock-2560x1440.jpg.jpeg` pada kelegapan penuh dengan gradien biru lembut di langit.
 - Chat Quick menggunakan keseluruhan bingkai yang lebih tinggi, tanpa penskalaan iframe, supaya respons lebih mudah dibaca.
 - Menu sisi selain Pembantu AI dan Pautan Pantas belum ada halaman; klik memaparkan mesej "belum tersedia".

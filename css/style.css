@@ -78,7 +78,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Lockup logo (dikongsi login + header chat) ------------------------------ */
 .lockup { display: flex; align-items: center; gap: 16px; text-decoration: none; min-width: 0; }
 .lockup-parlimen { display: flex; align-items: center; gap: 10px; }
-.lockup-parlimen img { width: 44px; height: 44px; display: block; }
+.lockup-parlimen img { width: 56px; height: 42px; object-fit: contain; display: block; }
 .lockup-parlimen span {
   font-weight: 700; font-size: .8rem; line-height: 1.15; letter-spacing: .02em;
 }
