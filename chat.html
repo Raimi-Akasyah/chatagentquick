@@ -3,100 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12304a">
-  <title>Pembantu AI e-Tanya | E-Tanya</title>
+  <meta name="theme-color" content="#0b2a56">
+  <title>Pembantu AI e-Tanya | e-Tanya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="et-body et-chat-app">
-  <a class="et-skip-link" href="#main-content">Langkau ke kandungan utama</a>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  </svg>
 
-  <section id="workspace" class="et-workspace" hidden aria-label="Ruang kerja AI Pintar Ahli Parlimen">
-    <header class="et-workspace-header">
-      <a class="et-brand" href="#assistant" aria-label="E-Tanya, pembantu pertanyaan">
-        <span class="et-brand-mark" aria-hidden="true">ET</span>
-        <span class="et-brand-copy">
-          <strong>e-Tanya</strong>
-          <small>Sistem Pintar Pertanyaan Parlimen</small>
+  <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
+  <div id="workspace" class="app" hidden>
+    <header class="topbar">
+      <a class="lockup" href="chat.html" aria-label="e-Tanya, Parlimen Malaysia">
+        <span class="lockup-parlimen">
+          <img src="img/parlimen-logo.svg" alt="">
+          <span>PARLIMEN<br>MALAYSIA</span>
+        </span>
+        <span class="lockup-divider" aria-hidden="true"></span>
+        <span class="lockup-app">
+          <img src="img/etanya-mark.svg" alt="">
+          <span><strong>e-Tanya</strong><small>Sistem Pintar Pertanyaan Parlimen</small></span>
         </span>
       </a>
-      <div class="et-workspace-user">
-        <span class="et-user-avatar" aria-hidden="true">AP</span>
-        <span class="et-user-copy"><strong>Ahli Parlimen</strong><small id="user-name">Pengguna berdaftar</small></span>
-        <button id="logout" class="et-button et-button-secondary et-logout-button" type="button">Log Keluar</button>
+
+      <div class="topbar-actions">
+        <button id="bell" class="icon-btn" type="button" aria-label="Notifikasi">
+          <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+        </button>
+        <div class="user-menu">
+          <button id="user-btn" class="user-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-pop">
+            <span class="avatar" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+            <span class="who"><strong>YB Ahli Parlimen</strong><small id="user-name">Pengguna berdaftar</small></span>
+            <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div id="user-pop" class="user-pop" hidden>
+            <button id="logout" type="button"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Log Keluar</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main id="main-content" class="et-workspace-layout">
-      <aside class="et-workspace-sidebar" aria-label="Navigasi ruang kerja">
-        <p class="et-sidebar-label">MENU UTAMA</p>
-        <a class="et-sidebar-link et-sidebar-current" href="#assistant" aria-current="page"><span aria-hidden="true">▣</span>Pembantu AI e-Tanya</a>
-        <a class="et-sidebar-link" href="#suggestions"><span aria-hidden="true">⌕</span>Semakan Pertanyaan</a>
-        <a class="et-sidebar-link" href="#topics"><span aria-hidden="true">▥</span>Radar Isu</a>
-        <a class="et-sidebar-link" href="#chat-agent"><span aria-hidden="true">▤</span>Draf Pertanyaan</a>
-        <div class="et-sidebar-divider"></div>
-        <p class="et-sidebar-note">Pilih cadangan prompt atau taip pertanyaan dalam ruang perbualan.</p>
+    <div class="body">
+      <aside class="sidebar" aria-label="Navigasi ruang kerja">
+        <nav>
+          <button class="nav-item" type="button" data-soon="Halaman Utama"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Halaman Utama</button>
+          <a class="nav-item" href="#main-content" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Pembantu AI e-Tanya</a>
+          <button class="nav-item" type="button" data-soon="Semakan Pertanyaan"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Semakan Pertanyaan</button>
+          <button class="nav-item" type="button" id="nav-radar"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Radar Isu</button>
+          <button class="nav-item" type="button" data-soon="Arkib Parlimen"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Arkib Parlimen</button>
+          <button class="nav-item" type="button" data-soon="Draf Saya"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Draf Saya</button>
+          <div class="sep" role="separator"></div>
+          <button class="nav-item" type="button" data-soon="Panduan Pengguna"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Panduan Pengguna</button>
+        </nav>
       </aside>
 
-      <section id="assistant" class="et-workspace-main" aria-labelledby="assistant-title">
-        <div class="et-assistant-heading">
-          <div>
-            <p class="et-kicker">PEMBANTU PERTANYAAN DIGITAL</p>
-            <h1 id="assistant-title" tabindex="-1">AI Pintar Ahli Parlimen</h1>
-            <p>Bantuan untuk menyemak isu berkaitan dan memperkemas pertanyaan Parlimen.</p>
+      <main id="main-content" class="main" tabindex="-1">
+        <div class="page-head">
+          <div class="title">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+            <div>
+              <h1>Pembantu AI e-Tanya</h1>
+              <p>Dapatkan bantuan menggubal pertanyaan Parlimen yang berkualiti, relevan dan tidak berulang.</p>
+            </div>
           </div>
-          <a class="et-button et-button-secondary et-new-question" href="#chat-agent">＋ Pertanyaan Baharu</a>
+          <button id="new-question" class="btn-outline" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Pertanyaan Baharu
+          </button>
         </div>
 
-        <section id="suggestions" class="et-suggestion-panel" aria-labelledby="suggestions-title">
-          <div class="et-section-title">
-            <h2 id="suggestions-title">Cadangan prompt</h2>
-            <span class="et-suggestion-hint">Pilih untuk menghantar terus ke chat</span>
+        <section class="chat-card" aria-label="Perbualan dengan Pembantu AI e-Tanya">
+          <div id="welcome" class="welcome">
+            <span class="bot-avatar" aria-hidden="true"><img src="img/etanya-mark.svg" alt=""></span>
+            <div class="bubble">
+              <p>Selamat datang ke e-Tanya, YB.</p>
+              <p style="margin-top:8px">Saya boleh membantu YB untuk:</p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Menyemak sama ada pertanyaan telah ditanya sebelum ini</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mencadangkan penambahbaikan bagi pertanyaan YB</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Memberikan cadangan pertanyaan berdasarkan isu semasa</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Menyediakan rujukan dan maklumat sokongan</li>
+              </ul>
+              <p>Sila nyatakan topik atau draf pertanyaan YB.</p>
+            </div>
+            <button id="welcome-close" class="welcome-close" type="button" aria-label="Tutup mesej alu-aluan">&times;</button>
           </div>
-          <div class="et-prompt-chips">
-            <button class="et-prompt-chip" type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan untuk menangani isu kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>Semak langkah Kerajaan berkaitan kos sara hidup</button>
-            <button class="et-prompt-chip" type="button" data-prompt="Apakah peruntukan dan garis masa pelaksanaan program jaminan makanan di seluruh negara bagi tahun semasa?" disabled>Semak peruntukan dan garis masa program</button>
-            <button class="et-prompt-chip" type="button" data-prompt="Apakah pertanyaan atau jawapan Parlimen terdahulu yang berkaitan dengan peralihan tenaga?" disabled>Cari pertanyaan Parlimen berkaitan peralihan tenaga</button>
-            <button class="et-prompt-chip" type="button" data-prompt="Cadangkan soalan susulan yang jelas berhubung pendigitalan perkhidmatan kerajaan, termasuk sasaran, kemajuan dan hasil pelaksanaannya." disabled>Rangka soalan susulan berkaitan pendigitalan</button>
+
+          <div id="chat" class="chat-frame" role="region" aria-label="Ruang perbualan AI"></div>
+          <p id="prompt-status" class="status" aria-live="polite">Sedang memuatkan ruang perbualan...</p>
+        </section>
+      </main>
+
+      <aside id="rail" class="rail" aria-label="Topik dan pautan">
+        <section class="card">
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>Radar Isu Semasa</h2>
+          <p class="sub">Pilih topik untuk menghantar cadangan pertanyaan kepada pembantu.</p>
+          <div class="chips">
+            <button class="chip" type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan berhubung kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>Kos sara hidup</button>
+            <button class="chip" type="button" data-prompt="Apakah langkah Kerajaan untuk memastikan jaminan makanan dan kestabilan bekalan makanan?" disabled>Keterjaminan makanan</button>
+            <button class="chip" type="button" data-prompt="Apakah sasaran dan kemajuan pelaksanaan peralihan tenaga di Malaysia?" disabled>Peralihan tenaga</button>
+            <button class="chip" type="button" data-prompt="Apakah inisiatif terkini Kerajaan dalam meningkatkan akses dan mutu kesihatan awam?" disabled>Kesihatan awam</button>
+            <button class="chip" type="button" data-prompt="Apakah kemajuan pendigitalan perkhidmatan kerajaan dan bagaimana keberkesanannya diukur?" disabled>Digitalisasi perkhidmatan kerajaan</button>
           </div>
-          <p id="prompt-status" class="et-prompt-status" aria-live="polite">Sedang memuatkan ruang perbualan...</p>
         </section>
 
-        <div id="chat-agent" class="et-chat-section">
-          <div id="chat" class="et-chat-frame" role="region" aria-label="Perbualan AI Pintar Ahli Parlimen"></div>
-        </div>
-      </section>
-
-      <aside class="et-workspace-rail" aria-label="Topik dan panduan">
-        <section id="topics" class="et-rail-card">
-          <p class="et-kicker">RADAR ISU SEMASA</p>
-          <h2>Topik untuk diterokai</h2>
-          <p class="et-rail-copy">Pilih topik untuk menghantar prompt kepada pembantu.</p>
-          <div class="et-topic-list">
-            <button type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan berhubung kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>Kos sara hidup</button>
-            <button type="button" data-prompt="Apakah langkah Kerajaan untuk memastikan jaminan makanan dan kestabilan bekalan makanan?" disabled>Jaminan makanan</button>
-            <button type="button" data-prompt="Apakah sasaran dan kemajuan pelaksanaan peralihan tenaga di Malaysia?" disabled>Peralihan tenaga</button>
-            <button type="button" data-prompt="Apakah inisiatif terkini Kerajaan dalam meningkatkan akses dan mutu kesihatan awam?" disabled>Kesihatan awam</button>
-            <button type="button" data-prompt="Apakah kemajuan pendigitalan perkhidmatan kerajaan dan bagaimana keberkesanannya diukur?" disabled>Pendigitalan perkhidmatan kerajaan</button>
-          </div>
-        </section>
-        <section class="et-rail-card et-guidance-card">
-          <p class="et-kicker">PANDUAN RINGKAS</p>
-          <h2>Perhalusi pertanyaan</h2>
-          <ul>
-            <li>Nyatakan kementerian atau agensi berkaitan.</li>
-            <li>Sertakan lokasi, tempoh atau kumpulan sasaran.</li>
-            <li>Minta jawapan yang khusus dan boleh disemak.</li>
+        <section class="card">
+          <h2><svg class="icon link-ic" aria-hidden="true"><use href="#i-link"/></svg>Pautan Pantas</h2>
+          <ul class="quick-links" style="margin-top:8px">
+            <li><a href="#" data-link="hansard">Hansard<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="#" data-link="terdahulu">Pertanyaan Terdahulu<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="#" data-link="statistik">Statistik &amp; Data<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="#" data-link="ehantar">eHantar<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
           </ul>
         </section>
       </aside>
-    </main>
-  </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/amazon-quicksight-embedding-sdk@2.12.1/dist/quicksight-embedding-js-sdk.min.js"></script>
 <script>
+  /* Isi URL sebenar di sini. Kosong = paparkan mesej "belum ditetapkan". */
+  const QUICK_LINKS = {
+    hansard: "",
+    terdahulu: "",
+    statistik: "",
+    ehantar: ""
+  };
+
   const promptStatus = document.getElementById("prompt-status");
   const chatContainer = document.getElementById("chat");
   const workspace = document.getElementById("workspace");
+  const welcome = document.getElementById("welcome");
+  const toast = document.getElementById("toast");
   const embedUrl = sessionStorage.getItem("etanyaEmbedUrl");
   const username = sessionStorage.getItem("etanyaUsername") || "Pengguna berdaftar";
 
@@ -114,6 +173,14 @@
   let quickChatExperience = null;
   let chatReady = false;
   let chatFailed = false;
+  let toastTimer = null;
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
 
   function setPromptsEnabled(enabled) {
     document.querySelectorAll("[data-prompt]").forEach((button) => {
@@ -144,7 +211,7 @@
           if (messageEvent.eventName === "CONTENT_LOADED") {
             chatReady = true;
             setPromptsEnabled(true);
-            promptStatus.textContent = "Pilih prompt untuk menghantarnya terus kepada AI.";
+            promptStatus.textContent = "Pilih topik di Radar Isu atau taip pertanyaan YB terus di ruang perbualan.";
           } else if (messageEvent.eventName === "ERROR_OCCURRED") {
             chatFailed = true;
             chatReady = false;
@@ -157,7 +224,7 @@
       if (!chatFailed) {
         chatReady = true;
         setPromptsEnabled(true);
-        promptStatus.textContent = "Pilih prompt untuk menghantarnya terus kepada AI.";
+        promptStatus.textContent = "Pilih topik di Radar Isu atau taip pertanyaan YB terus di ruang perbualan.";
       }
     } catch (error) {
       chatFailed = true;
@@ -174,16 +241,17 @@
     }
 
     setPromptsEnabled(false);
-    promptStatus.textContent = "Menghantar prompt...";
+    promptStatus.textContent = "Menghantar pertanyaan...";
     try {
       const response = await quickChatExperience.sendPrompt(prompt);
       if (!response.success) {
-        promptStatus.textContent = response.error || "Prompt tidak dapat dihantar. Sila cuba lagi.";
+        promptStatus.textContent = response.error || "Pertanyaan tidak dapat dihantar. Sila cuba lagi.";
         return;
       }
-      promptStatus.textContent = "Prompt dihantar kepada AI Pintar Ahli Parlimen.";
+      welcome.hidden = true;
+      promptStatus.textContent = "Pertanyaan dihantar kepada Pembantu AI e-Tanya.";
     } catch (error) {
-      promptStatus.textContent = "Prompt tidak dapat dihantar. Sila cuba lagi.";
+      promptStatus.textContent = "Pertanyaan tidak dapat dihantar. Sila cuba lagi.";
       console.error(error);
     } finally {
       setPromptsEnabled(chatReady);
@@ -194,6 +262,59 @@
     button.addEventListener("click", () => sendPrompt(button.dataset.prompt));
   });
 
+  /* Alu-aluan */
+  document.getElementById("welcome-close").addEventListener("click", () => { welcome.hidden = true; });
+  document.getElementById("new-question").addEventListener("click", () => {
+    welcome.hidden = false;
+    chatContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    showToast("Taip pertanyaan baharu YB di ruang perbualan.");
+  });
+
+  /* Navigasi */
+  document.querySelectorAll("[data-soon]").forEach((item) => {
+    item.addEventListener("click", () => showToast(item.dataset.soon + " belum tersedia dalam versi ini."));
+  });
+  document.getElementById("nav-radar").addEventListener("click", () => {
+    const firstChip = document.querySelector("#rail .chip");
+    firstChip.scrollIntoView({ behavior: "smooth", block: "center" });
+    firstChip.focus({ preventScroll: true });
+  });
+  document.getElementById("bell").addEventListener("click", () => showToast("Tiada notifikasi baharu."));
+
+  /* Pautan pantas */
+  document.querySelectorAll("[data-link]").forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const target = QUICK_LINKS[anchor.dataset.link];
+      if (!target) {
+        event.preventDefault();
+        showToast("Pautan ini belum ditetapkan.");
+        return;
+      }
+      anchor.href = target;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+    });
+  });
+
+  /* Menu pengguna */
+  const userBtn = document.getElementById("user-btn");
+  const userPop = document.getElementById("user-pop");
+  function toggleUserMenu(open) {
+    userPop.hidden = !open;
+    userBtn.setAttribute("aria-expanded", String(open));
+  }
+  userBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleUserMenu(userPop.hidden);
+  });
+  document.addEventListener("click", (event) => {
+    if (!userPop.hidden && !userPop.contains(event.target)) toggleUserMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !userPop.hidden) { toggleUserMenu(false); userBtn.focus(); }
+  });
+
+  /* Log keluar */
   document.getElementById("logout").addEventListener("click", async () => {
     if (quickChatExperience) {
       try {

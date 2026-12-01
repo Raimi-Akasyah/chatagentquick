@@ -3,93 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12304a">
-  <title>Log Masuk | E-Tanya</title>
+  <meta name="theme-color" content="#0b2a56">
+  <title>Log Masuk | e-Tanya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="et-body et-chat-app">
-  <a class="et-skip-link" href="#main-content">Langkau ke kandungan utama</a>
-  <main id="main-content">
-    <section class="et-login-view" aria-labelledby="login-title">
-      <div class="et-login-brand-panel">
-        <a class="et-brand et-brand-inverse" href="login.html" aria-label="e-Tanya, log masuk">
-          <span class="et-brand-mark" aria-hidden="true">ET</span>
-          <span class="et-brand-copy"><strong>e-Tanya</strong><small>Sistem Pintar Pertanyaan Parlimen</small></span>
-        </a>
-        <div class="et-login-message">
-          <p class="et-kicker">PARLIMEN MALAYSIA</p>
-          <h1>Pertanyaan berkualiti,<br><span>Parlimen berimpak.</span></h1>
-          <span class="et-gold-rule" aria-hidden="true"></span>
-          <p>Memperkasa Ahli Parlimen melalui penyelidikan berasaskan kecerdasan buatan.</p>
-        </div>
-        <div class="et-login-form-panel">
-          <form id="login-form" class="et-login-card">
-            <p class="et-kicker">AKSES PENGGUNA</p>
-            <h2 id="login-title">Log Masuk</h2>
-            <p class="et-login-intro">Akses khas untuk Ahli Parlimen dan pengguna yang dibenarkan.</p>
-            <div class="et-form-field">
-              <label for="u">ID Pengguna Parlimen</label>
-              <input id="u" name="username" type="text" autocomplete="username" placeholder="Masukkan ID pengguna" required>
-            </div>
-            <div class="et-form-field">
-              <label for="p">Kata Laluan</label>
-              <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan" required>
-            </div>
-            <p id="err" class="et-form-error" role="alert" aria-live="polite"></p>
-            <button id="btn" class="et-button et-button-primary et-login-button" type="submit">Log Masuk <span aria-hidden="true">→</span></button>
-          </form>
-        </div>
-        <div class="et-login-benefits" aria-label="Manfaat e-Tanya">
-          <div><strong>01</strong><span>Elak pertindihan soalan</span></div>
-          <div><strong>02</strong><span>Cadangan berkaitan isu semasa</span></div>
-          <div><strong>03</strong><span>Sokongan penyelidikan</span></div>
-        </div>
-        <p class="et-login-panel-footer">Dikuasakan oleh Amazon Quick <span>|</span> Parlimen Malaysia</p>
-        <aside class="et-login-showcase" aria-label="Pengenalan kepada E-Tanya">
-          <div class="et-login-showcase-art" aria-hidden="true">
-            <svg viewBox="0 0 760 500" focusable="false">
-              <path d="M22 420h716M76 420V264h608v156M54 264h652l-38-26H92z" fill="none" stroke="currentColor" stroke-width="3"/>
-              <path d="M286 238v-38c0-48 42-82 94-82s94 34 94 82v38M318 198c9-29 31-48 62-48s53 19 62 48M341 198h78M365 118V86h30v32" fill="none" stroke="currentColor" stroke-width="3"/>
-              <path d="M112 270v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140" fill="none" stroke="currentColor" stroke-width="4"/>
-              <path d="M42 420h676M60 440h640M85 460h590" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M0 500h760" fill="none" stroke="currentColor" stroke-width="5"/>
-            </svg>
-          </div>
-          <div class="et-login-showcase-copy">
-            <p class="et-kicker">AI PINTAR AHLI PARLIMEN</p>
-            <h2>Teliti isu. Rangka pertanyaan yang lebih berfokus.</h2>
-            <p>Satu ruang digital untuk membantu Ahli Parlimen menyemak konteks dan menyediakan pertanyaan yang berkualiti.</p>
-            <div class="et-login-showcase-points">
-              <div><span>01</span><strong>Semak isu dan pertanyaan berkaitan</strong></div>
-              <div><span>02</span><strong>Kenal pasti konteks serta maklumat penting</strong></div>
-              <div><span>03</span><strong>Perhalusi soalan susulan</strong></div>
-            </div>
-            <div class="et-login-showcase-note">
-              <span>FOKUS PERKHIDMATAN</span>
-              <p>Soalan yang jelas, berasaskan isu dan mudah diteliti.</p>
-            </div>
-          </div>
-        </aside>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.2 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+    <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.27 21a2 2 0 0 0 1.73 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
+  <div class="login">
+    <div class="login-bg" aria-hidden="true"></div>
+
+    <header class="login-top">
+      <a class="lockup" href="login.html" aria-label="e-Tanya, Parlimen Malaysia">
+        <span class="lockup-parlimen">
+          <img src="img/parlimen-logo.svg" alt="">
+          <span>PARLIMEN<br>MALAYSIA</span>
+        </span>
+        <span class="lockup-divider" aria-hidden="true"></span>
+        <span class="lockup-app">
+          <img src="img/etanya-mark.svg" alt="">
+          <span><strong>e-Tanya</strong><small>Sistem Pintar Pertanyaan Parlimen</small></span>
+        </span>
+      </a>
+    </header>
+
+    <main id="main-content" class="login-main">
+      <div class="login-copy">
+        <h1>Pertanyaan Berkualiti,<br>Parlimen Berimpak.</h1>
+        <span class="gold-rule" aria-hidden="true"></span>
+        <p>Memperkasa Ahli Parlimen melalui penyelidikan berasaskan kecerdasan buatan.</p>
       </div>
-    </section>
-  </main>
+
+      <form id="login-form" class="login-card" aria-labelledby="login-title">
+        <h2 id="login-title">Log Masuk</h2>
+        <p class="intro">Akses khas untuk Ahli Parlimen, Ahli Dewan Negara dan pegawai penyelidik Parlimen.</p>
+
+        <div class="field">
+          <label class="sr-only" for="u">ID Pengguna Parlimen</label>
+          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+          <input id="u" name="username" type="text" autocomplete="username" placeholder="ID Pengguna Parlimen" required>
+        </div>
+
+        <div class="field">
+          <label class="sr-only" for="p">Kata Laluan</label>
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+          <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Kata Laluan" required>
+          <button class="field-toggle" id="toggle-pw" type="button" aria-pressed="false" aria-label="Tunjuk kata laluan">
+            <svg class="icon icon-show" aria-hidden="true"><use href="#i-eye"/></svg>
+            <svg class="icon icon-hide" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          </button>
+        </div>
+
+        <p id="err" class="form-msg" role="alert" aria-live="polite"></p>
+
+        <button id="btn" class="btn-primary" type="submit">
+          <span class="label">Log Masuk</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <button id="forgot" class="link-btn" type="button">Lupa Kata Laluan?</button>
+      </form>
+
+      <ul class="benefits" aria-label="Manfaat e-Tanya">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Elak Pertindihan Soalan</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Cadangan Pertanyaan Berkaitan Isu Semasa</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-filesearch"/></svg>Sokongan Penyelidikan Yang Komprehensif</li>
+      </ul>
+    </main>
+
+    <footer class="login-foot">Dikuasakan oleh Amazon Quick <span>|</span> Parlimen Malaysia</footer>
+  </div>
 
 <script>
   const API_URL = "https://klhjbosncgqt7cny7sya4pj5aq0mrhjz.lambda-url.ap-southeast-2.on.aws/";
   const loginForm = document.getElementById("login-form");
   const loginButton = document.getElementById("btn");
+  const loginLabel = loginButton.querySelector(".label");
   const errorMessage = document.getElementById("err");
+  const pwInput = document.getElementById("p");
+  const pwToggle = document.getElementById("toggle-pw");
 
   sessionStorage.removeItem("etanyaEmbedUrl");
   sessionStorage.removeItem("etanyaUsername");
+
+  function showMessage(text, tone) {
+    errorMessage.textContent = text;
+    if (tone) errorMessage.dataset.tone = tone; else delete errorMessage.dataset.tone;
+  }
+
+  pwToggle.addEventListener("click", () => {
+    const show = pwInput.type === "password";
+    pwInput.type = show ? "text" : "password";
+    pwToggle.setAttribute("aria-pressed", String(show));
+    pwToggle.setAttribute("aria-label", show ? "Sembunyi kata laluan" : "Tunjuk kata laluan");
+  });
+
+  document.getElementById("forgot").addEventListener("click", () => {
+    showMessage("Sila hubungi pentadbir sistem untuk menetapkan semula kata laluan.", "info");
+  });
 
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (loginButton.disabled) return;
 
-    errorMessage.textContent = "";
+    showMessage("");
     loginButton.disabled = true;
-    loginButton.textContent = "Sedang log masuk...";
+    loginLabel.textContent = "Sedang log masuk...";
 
     try {
       const response = await fetch(API_URL, {
@@ -97,16 +129,16 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           username: document.getElementById("u").value.trim(),
-          password: document.getElementById("p").value
+          password: pwInput.value
         })
       });
       const result = await response.json();
       if (!response.ok) {
-        errorMessage.textContent = result.error || "ID pengguna atau kata laluan tidak sah.";
+        showMessage(result.error || "ID pengguna atau kata laluan tidak sah.");
         return;
       }
       if (!result.url) {
-        errorMessage.textContent = "Pautan pembantu tidak diterima. Sila cuba lagi.";
+        showMessage("Pautan pembantu tidak diterima. Sila cuba lagi.");
         return;
       }
 
@@ -114,11 +146,11 @@
       sessionStorage.setItem("etanyaUsername", document.getElementById("u").value.trim());
       window.location.assign("chat.html");
     } catch (error) {
-      errorMessage.textContent = "Tidak dapat menghubungi perkhidmatan log masuk. Sila cuba lagi.";
+      showMessage("Tidak dapat menghubungi perkhidmatan log masuk. Sila cuba lagi.");
       console.error(error);
     } finally {
       loginButton.disabled = false;
-      loginButton.innerHTML = 'Log Masuk <span aria-hidden="true">→</span>';
+      loginLabel.textContent = "Log Masuk";
     }
   });
 </script>
