@@ -26,5 +26,6 @@ The SDK version in use does not expose a method to start a new Quick Chat conver
 
 - Gaya visual mengikut mockup e-Tanya: navy, emas, biru lembut. Font Geist (Google Fonts).
 - `img/parlimen-logo.svg` ialah pemegang tempat. Gantikan dengan logo rasmi Parlimen Malaysia (nama fail sama, atau tukar `src` dalam `login.html` dan `chat.html`).
-- Latar log masuk menggunakan foto `parlimen-tower-clock-2560x1440.jpg.jpeg` dengan lapisan biru lut sinar.
+- Latar log masuk menggunakan foto `parlimen-tower-clock-2560x1440.jpg.jpeg` pada kelegapan penuh tanpa tindihan warna.
+- Chat Quick dipaparkan pada skala 90% dalam bingkai yang lebih luas supaya lebih banyak respons dapat dilihat.
 - Menu sisi selain Pembantu AI dan Pautan Pantas belum ada halaman; klik memaparkan mesej "belum tersedia".
