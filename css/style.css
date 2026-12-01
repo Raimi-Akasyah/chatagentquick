@@ -99,9 +99,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .login-bg {
   position: absolute; inset: 0; z-index: -1;
-  background: url("../parlimen-tower-clock-2560x1440.jpg.jpeg") center / cover no-repeat;
+  background:
+    linear-gradient(180deg, rgba(36, 111, 190, .62) 0%, rgba(54, 127, 198, .48) 32%, rgba(72, 139, 199, .16) 52%, transparent 68%),
+    url("../parlimen-tower-clock-2560x1440.jpg.jpeg") center / cover no-repeat;
 }
-.login-top .lockup { color: var(--navy-950); text-shadow: 0 0 5px rgba(255, 255, 255, .95); }
+.login-top .lockup { color: #fff; text-shadow: 0 1px 5px rgba(4, 23, 48, .8); }
 .login-top { padding: 28px clamp(20px, 6vw, 96px) 0; }
 .login-main {
   flex: 1; width: 100%; max-width: 780px;
@@ -110,13 +112,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .login-copy h1 {
   font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.1;
-  color: var(--navy-950); font-weight: 650; letter-spacing: -.025em;
-  text-shadow: 0 0 5px rgba(255, 255, 255, .95);
+  color: #fff; font-weight: 650; letter-spacing: -.025em;
+  text-shadow: 0 1px 5px rgba(4, 23, 48, .8);
 }
 .gold-rule { display: block; width: 64px; height: 3px; background: var(--gold); border-radius: 2px; margin: 20px 0 16px; }
 .login-copy p {
-  font-size: 1.05rem; color: var(--navy-950); max-width: 30em;
-  text-shadow: 0 0 5px rgba(255, 255, 255, .95);
+  font-size: 1.05rem; color: rgba(255, 255, 255, .96); max-width: 30em;
+  text-shadow: 0 1px 5px rgba(4, 23, 48, .8);
 }
 
 .login-card, .benefits { max-width: 500px; }
