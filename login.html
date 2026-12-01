@@ -104,10 +104,6 @@
     if (tone) errorMessage.dataset.tone = tone; else delete errorMessage.dataset.tone;
   }
 
-  if (new URLSearchParams(window.location.search).get("newChat") === "1") {
-    showMessage("Log masuk semula untuk memulakan perbualan baharu.", "info");
-  }
-
   pwToggle.addEventListener("click", () => {
     const show = pwInput.type === "password";
     pwInput.type = show ? "text" : "password";

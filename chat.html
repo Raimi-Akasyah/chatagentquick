@@ -82,7 +82,7 @@
               <p>Dapatkan bantuan menggubal pertanyaan Parlimen yang berkualiti, relevan dan tidak berulang.</p>
             </div>
           </div>
-          <button id="new-question" class="btn-outline" type="button" title="Log masuk semula untuk mendapatkan sesi chat baharu">
+          <button id="new-question" class="btn-outline" type="button" title="Pergi ke kawalan chat baharu dalam panel Amazon Quick">
             <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Pertanyaan Baharu
           </button>
         </div>
@@ -96,13 +96,29 @@
       <aside id="rail" class="rail" aria-label="Topik dan pautan">
         <section class="card">
           <h2><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Pautan Pantas</h2>
-          <p class="sub">Pilih topik untuk terus menghantar cadangan pertanyaan kepada pembantu.</p>
-          <div class="chips">
-            <button class="chip" type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan berhubung kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>Kos sara hidup</button>
-            <button class="chip" type="button" data-prompt="Apakah langkah Kerajaan untuk memastikan jaminan makanan dan kestabilan bekalan makanan?" disabled>Keterjaminan makanan</button>
-            <button class="chip" type="button" data-prompt="Apakah sasaran dan kemajuan pelaksanaan peralihan tenaga di Malaysia?" disabled>Peralihan tenaga</button>
-            <button class="chip" type="button" data-prompt="Apakah inisiatif terkini Kerajaan dalam meningkatkan akses dan mutu kesihatan awam?" disabled>Kesihatan awam</button>
-            <button class="chip" type="button" data-prompt="Apakah kemajuan pendigitalan perkhidmatan kerajaan dan bagaimana keberkesanannya diukur?" disabled>Digitalisasi perkhidmatan kerajaan</button>
+          <h3 class="prompt-title">Cadangan Prompt</h3>
+          <p class="sub">Pilih satu untuk terus menghantar pertanyaan kepada pembantu.</p>
+          <div class="prompt-list">
+            <button class="prompt-suggestion" type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan berhubung kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>
+              <strong>Kos sara hidup</strong>
+              <span>Apakah langkah Kerajaan dan hasil pelaksanaannya?</span>
+            </button>
+            <button class="prompt-suggestion" type="button" data-prompt="Apakah langkah Kerajaan untuk memastikan jaminan makanan dan kestabilan bekalan makanan?" disabled>
+              <strong>Keterjaminan makanan</strong>
+              <span>Apakah langkah untuk menjamin bekalan makanan?</span>
+            </button>
+            <button class="prompt-suggestion" type="button" data-prompt="Apakah sasaran dan kemajuan pelaksanaan peralihan tenaga di Malaysia?" disabled>
+              <strong>Peralihan tenaga</strong>
+              <span>Apakah sasaran dan kemajuan pelaksanaannya?</span>
+            </button>
+            <button class="prompt-suggestion" type="button" data-prompt="Apakah inisiatif terkini Kerajaan dalam meningkatkan akses dan mutu kesihatan awam?" disabled>
+              <strong>Kesihatan awam</strong>
+              <span>Apakah inisiatif untuk meningkatkan akses dan mutu kesihatan?</span>
+            </button>
+            <button class="prompt-suggestion" type="button" data-prompt="Apakah kemajuan pendigitalan perkhidmatan kerajaan dan bagaimana keberkesanannya diukur?" disabled>
+              <strong>Digitalisasi perkhidmatan kerajaan</strong>
+              <span>Bagaimanakah kemajuan dan keberkesanannya diukur?</span>
+            </button>
           </div>
         </section>
       </aside>
@@ -167,6 +183,7 @@
       }, {
         promptOptions: {
           showPromptArea: true,
+          showChatHistory: true,
           initialPrompt: "Mulakan perbualan dengan ucapan ringkas dalam Bahasa Melayu kepada Ahli Parlimen. Perkenalkan Pembantu AI e-Tanya dan ajak YB berkongsi isu yang ingin dibantu untuk digubal sebagai pertanyaan Parlimen.",
           showInitialPromptMessage: false
         },
@@ -225,7 +242,9 @@
   });
 
   document.getElementById("new-question").addEventListener("click", () => {
-    window.location.assign("login.html?newChat=1");
+    promptStatus.textContent = "Gunakan kawalan chat baharu dalam panel Amazon Quick. Sesi log masuk anda kekal aktif.";
+    chatContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("Pilih chat baharu dalam menu perbualan Amazon Quick.");
   });
 
   /* Navigasi */
@@ -233,9 +252,9 @@
     item.addEventListener("click", () => showToast(item.dataset.soon + " belum tersedia dalam versi ini."));
   });
   document.getElementById("nav-quick-links").addEventListener("click", () => {
-    const firstChip = document.querySelector("#rail .chip");
-    firstChip.scrollIntoView({ behavior: "smooth", block: "center" });
-    firstChip.focus({ preventScroll: true });
+    const firstPrompt = document.querySelector("#rail .prompt-suggestion");
+    firstPrompt.scrollIntoView({ behavior: "smooth", block: "center" });
+    firstPrompt.focus({ preventScroll: true });
   });
   document.getElementById("bell").addEventListener("click", () => showToast("Tiada notifikasi baharu."));
 

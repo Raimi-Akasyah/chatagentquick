@@ -20,7 +20,7 @@ The portal domain must be whitelisted manually in the Amazon Quick allowed embed
 
 The assistant workspace uses the official Amazon QuickSight Embedding SDK. On load, `initialPrompt` asks the agent to greet the user in Malay; `showInitialPromptMessage: false` hides that setup prompt from the conversation. The Pautan Pantas buttons send parliamentary-topic prompts directly into the embedded Quick chat.
 
-The SDK version in use does not expose a method to start a new Quick Chat conversation in-place. The Pertanyaan Baharu button returns to login so the Lambda can issue a fresh embed URL; signing in again opens a new chat.
+The SDK version in use does not expose a method to start a new Quick Chat conversation in-place. Chat history controls are enabled in the embedded panel; Pertanyaan Baharu keeps the current login active and points the user to the panel's native new-chat control.
 
 ## Reka bentuk (log masuk + chat)
 
