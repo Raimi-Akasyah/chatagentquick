@@ -30,4 +30,4 @@ The browser receives the Quick Chat embed URL from the login Lambda. The embeddi
 - `Coat_of_arms_of_Malaysia.svg` ialah jata negara, manakala `Parliament_Of_Malaysia.svg.webp` ialah logo Parlimen. Kedua-duanya digunakan dalam lockup halaman log masuk dan chat.
 - Latar log masuk menggunakan foto `parlimen-tower-clock-2560x1440.jpg.jpeg` pada kelegapan penuh dengan gradien biru lembut di langit.
 - Chat Quick menggunakan keseluruhan bingkai yang lebih tinggi, tanpa penskalaan iframe, supaya respons lebih mudah dibaca.
-- Menu sisi selain Pembantu AI dan Pautan Pantas belum ada halaman; klik memaparkan mesej "belum tersedia".
+- Menu sisi menyediakan Pembantu AI e-Tanya dan Panduan Pengguna. Halaman Utama, Semakan Pertanyaan, Arkib Parlimen dan Draf Saya tidak disertakan dalam demo ini; Pautan Pantas kekal sebagai panel cadangan prompt di sebelah chat.
