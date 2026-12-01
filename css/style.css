@@ -324,8 +324,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .chat-card {
   flex: 1; min-height: 0;
   display: flex; flex-direction: column;
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
   overflow: hidden;
 }
 
@@ -335,8 +334,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .status {
-  min-height: 28px; padding: 5px 12px; border-top: 1px solid var(--line);
-  font-size: .75rem; line-height: 1.35; color: var(--ink-2); background: var(--blue-50);
+  min-height: 24px; padding: 4px 2px;
+  font-size: .75rem; line-height: 1.35; color: var(--ink-2); background: transparent;
 }
 
 /* Rel kanan */

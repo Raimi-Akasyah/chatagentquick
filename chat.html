@@ -303,11 +303,16 @@
         },
         promptOptions: {
           allowFileAttachments: true,
+          showAgentKnowledgeBoundary: false,
           showWebSearch: true,
           showPromptArea: true,
           showChatHistory: true,
           initialPrompt: "Mulakan perbualan dengan ucapan ringkas dalam Bahasa Melayu kepada Ahli Parlimen. Perkenalkan Pembantu AI e-Tanya dan ajak YB berkongsi isu yang ingin dibantu untuk digubal sebagai pertanyaan Parlimen.",
           showInitialPromptMessage: false
+        },
+        footerOptions: {
+          showBrandAttribution: false,
+          showUsagePolicy: false
         },
         onMessage: (messageEvent) => {
           if (messageEvent.eventName === "CONTENT_LOADED") {
