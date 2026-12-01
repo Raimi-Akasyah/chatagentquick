@@ -21,7 +21,6 @@
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
   </svg>
@@ -82,20 +81,15 @@
               <p>Dapatkan bantuan menggubal pertanyaan Parlimen yang berkualiti, relevan dan tidak berulang.</p>
             </div>
           </div>
-          <button id="new-question" class="btn-outline" type="button" title="Pergi ke kawalan New Conversation dalam panel Amazon Quick">
-            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Pertanyaan Baharu
-          </button>
         </div>
 
         <section class="chat-card" aria-label="Perbualan dengan Pembantu AI e-Tanya">
           <div id="chat" class="chat-frame" role="region" aria-label="Ruang perbualan AI"></div>
           <form id="chat-prompt-form" class="chat-prompt-form">
             <label class="sr-only" for="chat-prompt">Tulis pertanyaan untuk Pembantu AI e-Tanya</label>
-            <textarea id="chat-prompt" rows="2" maxlength="2000" placeholder="Tulis pertanyaan Parlimen..." disabled></textarea>
-            <div class="chat-prompt-actions">
-              <span>Jangan masukkan maklumat sulit.</span>
-              <button id="chat-prompt-submit" class="btn-primary" type="submit" disabled>Hantar pertanyaan</button>
-            </div>
+            <textarea id="chat-prompt" rows="1" maxlength="2000" aria-describedby="chat-prompt-privacy" placeholder="Tulis pertanyaan Parlimen..." disabled></textarea>
+            <span id="chat-prompt-privacy" class="sr-only">Jangan masukkan maklumat sulit.</span>
+            <button id="chat-prompt-submit" class="btn-primary" type="submit" disabled>Hantar</button>
           </form>
           <p id="prompt-status" class="status" aria-live="polite">Sedang memuatkan ruang perbualan...</p>
         </section>
@@ -322,14 +316,22 @@
     event.preventDefault();
     const prompt = promptInput.value.trim();
     if (!prompt || promptSending) return;
-    if (await sendPrompt(prompt)) promptInput.value = "";
+    if (await sendPrompt(prompt)) {
+      promptInput.value = "";
+      promptInput.style.height = "";
+    }
   });
 
-  document.getElementById("new-question").addEventListener("click", () => {
-    promptStatus.textContent = "Pilih “New Conversation” pada bahagian atas panel Amazon Quick. SDK belum menyediakan tindakan mula-chat baharu dari luar panel.";
-    chatContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-    const frame = chatContainer.querySelector("iframe");
-    if (frame) frame.focus({ preventScroll: true });
+  promptInput.addEventListener("input", () => {
+    promptInput.style.height = "auto";
+    promptInput.style.height = Math.min(promptInput.scrollHeight, 112) + "px";
+  });
+
+  promptInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      promptForm.requestSubmit();
+    }
   });
 
   /* Navigasi */
