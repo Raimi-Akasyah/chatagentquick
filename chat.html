@@ -4,133 +4,196 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12304a">
-  <title>Pembantu E-Tanya</title>
+  <title>Pembantu AI e-Tanya | E-Tanya</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="et-body">
+<body class="et-body et-chat-app">
   <a class="et-skip-link" href="#main-content">Langkau ke kandungan utama</a>
-  <div class="et-service-strip">
-    <div class="et-container et-service-strip-inner">
-      <span>PERKHIDMATAN DIGITAL</span>
-      <span>E-Tanya · Pembantu pertanyaan</span>
-    </div>
-  </div>
 
-  <header class="et-header">
-    <div class="et-container et-header-inner">
+  <section id="workspace" class="et-workspace" hidden aria-label="Ruang kerja AI Pintar Ahli Parlimen">
+    <header class="et-workspace-header">
       <a class="et-brand" href="index.html" aria-label="E-Tanya, laman utama">
         <span class="et-brand-mark" aria-hidden="true">ET</span>
         <span class="et-brand-copy">
-          <strong>E-Tanya</strong>
-          <small>Portal Pertanyaan Digital</small>
+          <strong>e-Tanya</strong>
+          <small>Sistem Pintar Pertanyaan Parlimen</small>
         </span>
       </a>
-      <nav class="et-navigation" aria-label="Navigasi utama">
-        <a class="et-nav-link" href="index.html">Laman utama</a>
-        <a class="et-nav-link et-nav-current" href="#assistant" aria-current="page">Pembantu</a>
-        <button id="logout" class="et-button et-button-secondary" type="button" style="display:none">Log keluar</button>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" class="et-container et-assistant-page">
-    <nav class="et-breadcrumb" aria-label="Jejak navigasi">
-      <a href="index.html">Laman utama</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">Pembantu E-Tanya</span>
-    </nav>
-
-    <section id="assistant" class="et-assistant-heading">
-      <div>
-        <p class="et-kicker">RUANG PERTANYAAN DIGITAL</p>
-        <h1>AI Pintar Ahli Parlimen</h1>
-        <p>Log masuk untuk mendapatkan akses kepada pembantu pertanyaan E-Tanya.</p>
+      <div class="et-workspace-user">
+        <span class="et-user-avatar" aria-hidden="true">AP</span>
+        <span class="et-user-copy"><strong>Ahli Parlimen</strong><small id="user-name">Pengguna berdaftar</small></span>
+        <button id="logout" class="et-button et-button-secondary et-logout-button" type="button">Log Keluar</button>
       </div>
-      <span class="et-service-badge">Akses berasaskan akaun</span>
-    </section>
+    </header>
 
-    <div class="et-assistant-layout">
-      <section id="login" class="et-login-card" aria-labelledby="login-title">
-        <p class="et-kicker">AKSES PENGGUNA</p>
-        <h2 id="login-title">Log masuk</h2>
-        <p class="et-login-intro">Masukkan akaun demo portal untuk meneruskan.</p>
-        <div class="et-form-field">
-          <label for="u">Nama pengguna</label>
-          <input id="u" autocomplete="username" placeholder="Nama pengguna">
-        </div>
-        <div class="et-form-field">
-          <label for="p">Kata laluan</label>
-          <input id="p" type="password" autocomplete="current-password" placeholder="Kata laluan">
-        </div>
-        <p id="err" class="et-form-error" role="alert" aria-live="polite"></p>
-        <button id="btn" class="et-button et-button-primary et-login-button" type="button">Log masuk</button>
-        <p class="et-privacy-note">Jangan gunakan kata laluan peribadi atau masukkan maklumat sulit dalam perbualan.</p>
-      </section>
-
-      <aside id="chat-guide" class="et-guide-card" aria-labelledby="guide-title">
-        <p class="et-kicker">PANDUAN PENGGUNA</p>
-        <h2 id="guide-title">Cara menggunakan pembantu</h2>
-        <ol class="et-guide-list">
-          <li><span>1</span><div><strong>Log masuk</strong><p>Gunakan akaun demo yang disediakan oleh pengurus portal.</p></div></li>
-          <li><span>2</span><div><strong>Taip pertanyaan</strong><p>Nyatakan soalan anda dengan ringkas dan jelas.</p></div></li>
-          <li><span>3</span><div><strong>Semak panduan</strong><p>Teruskan perbualan untuk mendapatkan maklumat berkaitan.</p></div></li>
-        </ol>
-        <div class="et-guide-footer">E-Tanya · Khidmat pertanyaan digital</div>
+    <main id="main-content" class="et-workspace-layout">
+      <aside class="et-workspace-sidebar" aria-label="Navigasi ruang kerja">
+        <p class="et-sidebar-label">MENU UTAMA</p>
+        <a class="et-sidebar-link" href="index.html"><span aria-hidden="true">⌂</span>Laman Utama</a>
+        <a class="et-sidebar-link et-sidebar-current" href="#assistant" aria-current="page"><span aria-hidden="true">▣</span>Pembantu AI e-Tanya</a>
+        <a class="et-sidebar-link" href="#suggestions"><span aria-hidden="true">⌕</span>Semakan Pertanyaan</a>
+        <a class="et-sidebar-link" href="#topics"><span aria-hidden="true">▥</span>Radar Isu</a>
+        <a class="et-sidebar-link" href="#suggestions"><span aria-hidden="true">▤</span>Draf Pertanyaan</a>
+        <div class="et-sidebar-divider"></div>
+        <p class="et-sidebar-note">Pilih cadangan prompt atau taip pertanyaan dalam ruang perbualan.</p>
       </aside>
 
-      <iframe id="chat" class="et-chat-frame" title="AI Pintar Ahli Parlimen" allow="clipboard-read; clipboard-write; microphone" style="display:none"></iframe>
-    </div>
-  </main>
+      <section id="assistant" class="et-workspace-main" aria-labelledby="assistant-title">
+        <div class="et-assistant-heading">
+          <div>
+            <p class="et-kicker">PEMBANTU PERTANYAAN DIGITAL</p>
+            <h1 id="assistant-title" tabindex="-1">Pembantu AI e-Tanya</h1>
+            <p>Bantuan untuk menyemak isu berkaitan dan memperkemas pertanyaan Parlimen.</p>
+          </div>
+          <a class="et-button et-button-secondary et-new-question" href="#chat-agent">＋ Pertanyaan Baharu</a>
+        </div>
 
-  <footer class="et-footer">
-    <div class="et-container et-footer-inner">
-      <a class="et-footer-brand" href="index.html">E-Tanya</a>
-      <p>Portal pertanyaan digital</p>
-      <p class="et-footer-note">Untuk bantuan lanjut, sila gunakan saluran rasmi organisasi anda.</p>
-    </div>
-  </footer>
+        <section id="suggestions" class="et-suggestion-panel" aria-labelledby="suggestions-title">
+          <div class="et-section-title">
+            <h2 id="suggestions-title">Cadangan prompt</h2>
+            <span class="et-suggestion-hint">Pilih untuk menghantar terus ke chat</span>
+          </div>
+          <div class="et-prompt-chips">
+            <button class="et-prompt-chip" type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan untuk menangani isu kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>Semak langkah Kerajaan berkaitan kos sara hidup</button>
+            <button class="et-prompt-chip" type="button" data-prompt="Apakah peruntukan dan garis masa pelaksanaan program jaminan makanan di seluruh negara bagi tahun semasa?" disabled>Semak peruntukan dan garis masa program</button>
+            <button class="et-prompt-chip" type="button" data-prompt="Apakah pertanyaan atau jawapan Parlimen terdahulu yang berkaitan dengan peralihan tenaga?" disabled>Cari pertanyaan Parlimen berkaitan peralihan tenaga</button>
+            <button class="et-prompt-chip" type="button" data-prompt="Cadangkan soalan susulan yang jelas berhubung pendigitalan perkhidmatan kerajaan, termasuk sasaran, kemajuan dan hasil pelaksanaannya." disabled>Rangka soalan susulan berkaitan pendigitalan</button>
+          </div>
+          <p id="prompt-status" class="et-prompt-status" aria-live="polite">Sedang memuatkan ruang perbualan...</p>
+        </section>
 
+        <div id="chat-agent" class="et-chat-section">
+          <div id="chat" class="et-chat-frame" role="region" aria-label="Perbualan AI Pintar Ahli Parlimen"></div>
+        </div>
+      </section>
+
+      <aside class="et-workspace-rail" aria-label="Topik dan panduan">
+        <section id="topics" class="et-rail-card">
+          <p class="et-kicker">RADAR ISU SEMASA</p>
+          <h2>Topik untuk diterokai</h2>
+          <p class="et-rail-copy">Pilih topik untuk menghantar prompt kepada pembantu.</p>
+          <div class="et-topic-list">
+            <button type="button" data-prompt="Apakah langkah yang telah diambil oleh Kerajaan berhubung kos sara hidup, dan apakah hasil pelaksanaannya?" disabled>Kos sara hidup</button>
+            <button type="button" data-prompt="Apakah langkah Kerajaan untuk memastikan jaminan makanan dan kestabilan bekalan makanan?" disabled>Jaminan makanan</button>
+            <button type="button" data-prompt="Apakah sasaran dan kemajuan pelaksanaan peralihan tenaga di Malaysia?" disabled>Peralihan tenaga</button>
+            <button type="button" data-prompt="Apakah inisiatif terkini Kerajaan dalam meningkatkan akses dan mutu kesihatan awam?" disabled>Kesihatan awam</button>
+            <button type="button" data-prompt="Apakah kemajuan pendigitalan perkhidmatan kerajaan dan bagaimana keberkesanannya diukur?" disabled>Pendigitalan perkhidmatan kerajaan</button>
+          </div>
+        </section>
+        <section class="et-rail-card et-guidance-card">
+          <p class="et-kicker">PANDUAN RINGKAS</p>
+          <h2>Perhalusi pertanyaan</h2>
+          <ul>
+            <li>Nyatakan kementerian atau agensi berkaitan.</li>
+            <li>Sertakan lokasi, tempoh atau kumpulan sasaran.</li>
+            <li>Minta jawapan yang khusus dan boleh disemak.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </section>
+
+<script src="https://unpkg.com/amazon-quicksight-embedding-sdk@2.12.1/dist/quicksight-embedding-js-sdk.min.js"></script>
 <script>
-  const API_URL = "https://klhjbosncgqt7cny7sya4pj5aq0mrhjz.lambda-url.ap-southeast-2.on.aws/";
+  const promptStatus = document.getElementById("prompt-status");
+  const chatContainer = document.getElementById("chat");
+  const workspace = document.getElementById("workspace");
+  const embedUrl = sessionStorage.getItem("etanyaEmbedUrl");
+  const username = sessionStorage.getItem("etanyaUsername") || "Pengguna berdaftar";
 
-  async function login() {
-    const err = document.getElementById("err");
-    err.textContent = "Sedang log masuk...";
+  sessionStorage.removeItem("etanyaEmbedUrl");
+
+  if (!embedUrl) {
+    sessionStorage.removeItem("etanyaUsername");
+    window.location.replace("login.html");
+  } else {
+    document.getElementById("user-name").textContent = username;
+    workspace.hidden = false;
+    initializeChat(embedUrl);
+  }
+
+  let quickChatExperience = null;
+  let chatReady = false;
+
+  function setPromptsEnabled(enabled) {
+    document.querySelectorAll("[data-prompt]").forEach((button) => {
+      button.disabled = !enabled;
+    });
+  }
+
+  async function initializeChat(url) {
+    if (!window.QuickSightEmbedding) {
+      promptStatus.textContent = "Komponen chat tidak dapat dimuatkan. Muat semula halaman dan log masuk semula.";
+      return;
+    }
+
     try {
-      const r = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: document.getElementById("u").value,
-          password: document.getElementById("p").value
-        })
+      const embeddingContext = await QuickSightEmbedding.createEmbeddingContext();
+      quickChatExperience = await embeddingContext.embedQuickChat({
+        url,
+        container: chatContainer,
+        width: "100%",
+        height: "100%",
+        className: "et-quickchat-embed-frame",
+        withIframePlaceholder: true
+      }, {
+        promptOptions: {
+          showPromptArea: true
+        },
+        onMessage: (messageEvent) => {
+          if (messageEvent.eventName === "CONTENT_LOADED") {
+            chatReady = true;
+            setPromptsEnabled(true);
+            promptStatus.textContent = "Pilih prompt untuk menghantarnya terus kepada AI.";
+          } else if (messageEvent.eventName === "ERROR_OCCURRED") {
+            promptStatus.textContent = "Ruang perbualan gagal dimuatkan. Sila log keluar dan cuba lagi.";
+          }
+        }
       });
-      const d = await r.json();
-      if (!r.ok) { err.textContent = d.error || "Gagal"; return; }
-      document.getElementById("login").style.display = "none";
-      document.getElementById("chat-guide").style.display = "none";
-      const f = document.getElementById("chat");
-      f.src = d.url;
-      f.style.display = "block";
-      document.getElementById("logout").style.display = "inline-flex";
-    } catch (e) {
-      err.textContent = "Error: " + e.message;
-      console.error(e);
+    } catch (error) {
+      promptStatus.textContent = "Tidak dapat memuatkan ruang perbualan. Sila log keluar dan cuba lagi.";
+      console.error(error);
     }
   }
 
-  document.getElementById("btn").onclick = login;
-  document.getElementById("p").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
-  document.getElementById("logout").onclick = () => {
-    const f = document.getElementById("chat");
-    f.src = "about:blank";
-    f.style.display = "none";
-    document.getElementById("logout").style.display = "none";
-    document.getElementById("login").style.display = "block";
-    document.getElementById("chat-guide").style.display = "block";
-    document.getElementById("p").value = "";
-    document.getElementById("err").textContent = "";
-  };
+  async function sendPrompt(prompt) {
+    if (!chatReady || !quickChatExperience) {
+      promptStatus.textContent = "Ruang perbualan masih dimuatkan. Sila cuba sebentar lagi.";
+      return;
+    }
+
+    setPromptsEnabled(false);
+    promptStatus.textContent = "Menghantar prompt...";
+    try {
+      const response = await quickChatExperience.sendPrompt(prompt);
+      if (!response.success) {
+        promptStatus.textContent = response.error || "Prompt tidak dapat dihantar. Sila cuba lagi.";
+        return;
+      }
+      promptStatus.textContent = "Prompt dihantar kepada AI Pintar Ahli Parlimen.";
+    } catch (error) {
+      promptStatus.textContent = "Prompt tidak dapat dihantar. Sila cuba lagi.";
+      console.error(error);
+    } finally {
+      setPromptsEnabled(chatReady);
+    }
+  }
+
+  document.querySelectorAll("[data-prompt]").forEach((button) => {
+    button.addEventListener("click", () => sendPrompt(button.dataset.prompt));
+  });
+
+  document.getElementById("logout").addEventListener("click", async () => {
+    if (quickChatExperience) {
+      try {
+        await quickChatExperience.close();
+      } catch (error) {
+        console.error("Could not close the embedded chat cleanly.", error);
+      }
+    }
+    sessionStorage.removeItem("etanyaUsername");
+    window.location.replace("login.html");
+  });
 </script>
 </body>
 </html>

@@ -3,21 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=chat.html">
   <meta name="theme-color" content="#12304a">
-  <title>Log masuk | E-Tanya</title>
+  <title>Log Masuk | E-Tanya</title>
   <link rel="stylesheet" href="css/style.css">
-  <script>window.location.replace("chat.html");</script>
 </head>
-<body class="et-body et-redirect-page">
-  <main class="et-redirect-card">
-    <a class="et-brand" href="index.html">
-      <span class="et-brand-mark" aria-hidden="true">ET</span>
-      <span class="et-brand-copy"><strong>E-Tanya</strong><small>Portal Pertanyaan Digital</small></span>
-    </a>
-    <h1>Anda sedang dibawa ke halaman log masuk</h1>
-    <p>Jika halaman tidak dibuka secara automatik, teruskan ke pembantu E-Tanya.</p>
-    <a class="et-button et-button-primary" href="chat.html">Teruskan ke log masuk</a>
+<body class="et-body et-chat-app">
+  <a class="et-skip-link" href="#main-content">Langkau ke kandungan utama</a>
+  <main id="main-content">
+    <section class="et-login-view" aria-labelledby="login-title">
+      <div class="et-login-brand-panel" aria-hidden="true"></div>
+
+      <div class="et-login-form-panel">
+        <form id="login-form" class="et-login-card">
+          <a class="et-login-card-brand" href="index.html">
+            <span class="et-brand-mark" aria-hidden="true">ET</span>
+            <span class="et-brand-copy"><strong>e-Tanya</strong><small>Sistem Pintar Pertanyaan Parlimen</small></span>
+          </a>
+          <p class="et-kicker">AKSES PENGGUNA</p>
+          <h2 id="login-title">Log Masuk</h2>
+          <p class="et-login-intro">Log masuk untuk meneruskan ke AI Pintar Ahli Parlimen.</p>
+          <div class="et-form-field">
+            <label for="u">ID Pengguna Parlimen</label>
+            <input id="u" name="username" autocomplete="username" placeholder="Masukkan ID pengguna" required>
+          </div>
+          <div class="et-form-field">
+            <label for="p">Kata Laluan</label>
+            <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan" required>
+          </div>
+          <p id="err" class="et-form-error" role="alert" aria-live="polite"></p>
+          <button id="btn" class="et-button et-button-primary et-login-button" type="submit">Log Masuk <span aria-hidden="true">→</span></button>
+          <p class="et-privacy-note">Jangan gunakan kata laluan peribadi atau masukkan maklumat sulit dalam perbualan.</p>
+          <p class="et-login-support">Akses terhad kepada pengguna yang dibenarkan.</p>
+        </form>
+      </div>
+    </section>
   </main>
+
+<script>
+  const API_URL = "https://klhjbosncgqt7cny7sya4pj5aq0mrhjz.lambda-url.ap-southeast-2.on.aws/";
+  const loginForm = document.getElementById("login-form");
+  const loginButton = document.getElementById("btn");
+  const errorMessage = document.getElementById("err");
+
+  sessionStorage.removeItem("etanyaEmbedUrl");
+  sessionStorage.removeItem("etanyaUsername");
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (loginButton.disabled) return;
+
+    errorMessage.textContent = "";
+    loginButton.disabled = true;
+    loginButton.textContent = "Sedang log masuk...";
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("u").value.trim(),
+          password: document.getElementById("p").value
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        errorMessage.textContent = result.error || "ID pengguna atau kata laluan tidak sah.";
+        return;
+      }
+      if (!result.url) {
+        errorMessage.textContent = "Pautan pembantu tidak diterima. Sila cuba lagi.";
+        return;
+      }
+
+      sessionStorage.setItem("etanyaEmbedUrl", result.url);
+      sessionStorage.setItem("etanyaUsername", document.getElementById("u").value.trim());
+      window.location.assign("chat.html");
+    } catch (error) {
+      errorMessage.textContent = "Tidak dapat menghubungi perkhidmatan log masuk. Sila cuba lagi.";
+      console.error(error);
+    } finally {
+      loginButton.disabled = false;
+      loginButton.innerHTML = 'Log Masuk <span aria-hidden="true">→</span>';
+    }
+  });
+</script>
 </body>
 </html>
