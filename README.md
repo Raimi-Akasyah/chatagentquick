@@ -4,7 +4,7 @@ A static front-end portal built with HTML, CSS, and vanilla JavaScript. The logi
 
 ## Open locally
 
-Open `index.html` in a modern browser for the E-Tanya landing page. Select **Log masuk ke AI Pintar Ahli Parlimen** to open the separate `login.html` page. After successful authentication, the browser navigates to the separate `chat.html` workspace.
+Open `index.html` in a modern browser to go directly to the separate `login.html` page. After successful authentication, the browser navigates to the separate `chat.html` workspace.
 
 The portal is static HTML, CSS, and vanilla JavaScript; no build step is required.
 

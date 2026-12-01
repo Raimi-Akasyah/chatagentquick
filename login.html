@@ -11,30 +11,65 @@
   <a class="et-skip-link" href="#main-content">Langkau ke kandungan utama</a>
   <main id="main-content">
     <section class="et-login-view" aria-labelledby="login-title">
-      <div class="et-login-brand-panel" aria-hidden="true"></div>
-
-      <div class="et-login-form-panel">
-        <form id="login-form" class="et-login-card">
-          <a class="et-login-card-brand" href="index.html">
-            <span class="et-brand-mark" aria-hidden="true">ET</span>
-            <span class="et-brand-copy"><strong>e-Tanya</strong><small>Sistem Pintar Pertanyaan Parlimen</small></span>
-          </a>
-          <p class="et-kicker">AKSES PENGGUNA</p>
-          <h2 id="login-title">Log Masuk</h2>
-          <p class="et-login-intro">Log masuk untuk meneruskan ke AI Pintar Ahli Parlimen.</p>
-          <div class="et-form-field">
-            <label for="u">ID Pengguna Parlimen</label>
-            <input id="u" name="username" autocomplete="username" placeholder="Masukkan ID pengguna" required>
+      <div class="et-login-brand-panel">
+        <a class="et-brand et-brand-inverse" href="login.html" aria-label="e-Tanya, log masuk">
+          <span class="et-brand-mark" aria-hidden="true">ET</span>
+          <span class="et-brand-copy"><strong>e-Tanya</strong><small>Sistem Pintar Pertanyaan Parlimen</small></span>
+        </a>
+        <div class="et-login-message">
+          <p class="et-kicker">PARLIMEN MALAYSIA</p>
+          <h1>Pertanyaan berkualiti,<br><span>Parlimen berimpak.</span></h1>
+          <span class="et-gold-rule" aria-hidden="true"></span>
+          <p>Memperkasa Ahli Parlimen melalui penyelidikan berasaskan kecerdasan buatan.</p>
+        </div>
+        <div class="et-login-form-panel">
+          <form id="login-form" class="et-login-card">
+            <p class="et-kicker">AKSES PENGGUNA</p>
+            <h2 id="login-title">Log Masuk</h2>
+            <p class="et-login-intro">Akses khas untuk Ahli Parlimen dan pengguna yang dibenarkan.</p>
+            <div class="et-form-field">
+              <label for="u">ID Pengguna Parlimen</label>
+              <input id="u" name="username" type="text" autocomplete="username" placeholder="Masukkan ID pengguna" required>
+            </div>
+            <div class="et-form-field">
+              <label for="p">Kata Laluan</label>
+              <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan" required>
+            </div>
+            <p id="err" class="et-form-error" role="alert" aria-live="polite"></p>
+            <button id="btn" class="et-button et-button-primary et-login-button" type="submit">Log Masuk <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="et-login-benefits" aria-label="Manfaat e-Tanya">
+          <div><strong>01</strong><span>Elak pertindihan soalan</span></div>
+          <div><strong>02</strong><span>Cadangan berkaitan isu semasa</span></div>
+          <div><strong>03</strong><span>Sokongan penyelidikan</span></div>
+        </div>
+        <p class="et-login-panel-footer">Dikuasakan oleh Amazon Quick <span>|</span> Parlimen Malaysia</p>
+        <aside class="et-login-showcase" aria-label="Pengenalan kepada E-Tanya">
+          <div class="et-login-showcase-art" aria-hidden="true">
+            <svg viewBox="0 0 760 500" focusable="false">
+              <path d="M22 420h716M76 420V264h608v156M54 264h652l-38-26H92z" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M286 238v-38c0-48 42-82 94-82s94 34 94 82v38M318 198c9-29 31-48 62-48s53 19 62 48M341 198h78M365 118V86h30v32" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M112 270v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140m56-140v140" fill="none" stroke="currentColor" stroke-width="4"/>
+              <path d="M42 420h676M60 440h640M85 460h590" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M0 500h760" fill="none" stroke="currentColor" stroke-width="5"/>
+            </svg>
           </div>
-          <div class="et-form-field">
-            <label for="p">Kata Laluan</label>
-            <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan" required>
+          <div class="et-login-showcase-copy">
+            <p class="et-kicker">AI PINTAR AHLI PARLIMEN</p>
+            <h2>Teliti isu. Rangka pertanyaan yang lebih berfokus.</h2>
+            <p>Satu ruang digital untuk membantu Ahli Parlimen menyemak konteks dan menyediakan pertanyaan yang berkualiti.</p>
+            <div class="et-login-showcase-points">
+              <div><span>01</span><strong>Semak isu dan pertanyaan berkaitan</strong></div>
+              <div><span>02</span><strong>Kenal pasti konteks serta maklumat penting</strong></div>
+              <div><span>03</span><strong>Perhalusi soalan susulan</strong></div>
+            </div>
+            <div class="et-login-showcase-note">
+              <span>FOKUS PERKHIDMATAN</span>
+              <p>Soalan yang jelas, berasaskan isu dan mudah diteliti.</p>
+            </div>
           </div>
-          <p id="err" class="et-form-error" role="alert" aria-live="polite"></p>
-          <button id="btn" class="et-button et-button-primary et-login-button" type="submit">Log Masuk <span aria-hidden="true">→</span></button>
-          <p class="et-privacy-note">Jangan gunakan kata laluan peribadi atau masukkan maklumat sulit dalam perbualan.</p>
-          <p class="et-login-support">Akses terhad kepada pengguna yang dibenarkan.</p>
-        </form>
+        </aside>
       </div>
     </section>
   </main>

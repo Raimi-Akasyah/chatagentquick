@@ -12,7 +12,7 @@
 
   <section id="workspace" class="et-workspace" hidden aria-label="Ruang kerja AI Pintar Ahli Parlimen">
     <header class="et-workspace-header">
-      <a class="et-brand" href="index.html" aria-label="E-Tanya, laman utama">
+      <a class="et-brand" href="#assistant" aria-label="E-Tanya, pembantu pertanyaan">
         <span class="et-brand-mark" aria-hidden="true">ET</span>
         <span class="et-brand-copy">
           <strong>e-Tanya</strong>
@@ -29,11 +29,10 @@
     <main id="main-content" class="et-workspace-layout">
       <aside class="et-workspace-sidebar" aria-label="Navigasi ruang kerja">
         <p class="et-sidebar-label">MENU UTAMA</p>
-        <a class="et-sidebar-link" href="index.html"><span aria-hidden="true">⌂</span>Laman Utama</a>
         <a class="et-sidebar-link et-sidebar-current" href="#assistant" aria-current="page"><span aria-hidden="true">▣</span>Pembantu AI e-Tanya</a>
         <a class="et-sidebar-link" href="#suggestions"><span aria-hidden="true">⌕</span>Semakan Pertanyaan</a>
         <a class="et-sidebar-link" href="#topics"><span aria-hidden="true">▥</span>Radar Isu</a>
-        <a class="et-sidebar-link" href="#suggestions"><span aria-hidden="true">▤</span>Draf Pertanyaan</a>
+        <a class="et-sidebar-link" href="#chat-agent"><span aria-hidden="true">▤</span>Draf Pertanyaan</a>
         <div class="et-sidebar-divider"></div>
         <p class="et-sidebar-note">Pilih cadangan prompt atau taip pertanyaan dalam ruang perbualan.</p>
       </aside>
@@ -42,7 +41,7 @@
         <div class="et-assistant-heading">
           <div>
             <p class="et-kicker">PEMBANTU PERTANYAAN DIGITAL</p>
-            <h1 id="assistant-title" tabindex="-1">Pembantu AI e-Tanya</h1>
+            <h1 id="assistant-title" tabindex="-1">AI Pintar Ahli Parlimen</h1>
             <p>Bantuan untuk menyemak isu berkaitan dan memperkemas pertanyaan Parlimen.</p>
           </div>
           <a class="et-button et-button-secondary et-new-question" href="#chat-agent">＋ Pertanyaan Baharu</a>
@@ -114,6 +113,7 @@
 
   let quickChatExperience = null;
   let chatReady = false;
+  let chatFailed = false;
 
   function setPromptsEnabled(enabled) {
     document.querySelectorAll("[data-prompt]").forEach((button) => {
@@ -146,11 +146,22 @@
             setPromptsEnabled(true);
             promptStatus.textContent = "Pilih prompt untuk menghantarnya terus kepada AI.";
           } else if (messageEvent.eventName === "ERROR_OCCURRED") {
+            chatFailed = true;
+            chatReady = false;
+            setPromptsEnabled(false);
             promptStatus.textContent = "Ruang perbualan gagal dimuatkan. Sila log keluar dan cuba lagi.";
           }
         }
       });
+
+      if (!chatFailed) {
+        chatReady = true;
+        setPromptsEnabled(true);
+        promptStatus.textContent = "Pilih prompt untuk menghantarnya terus kepada AI.";
+      }
     } catch (error) {
+      chatFailed = true;
+      setPromptsEnabled(false);
       promptStatus.textContent = "Tidak dapat memuatkan ruang perbualan. Sila log keluar dan cuba lagi.";
       console.error(error);
     }
