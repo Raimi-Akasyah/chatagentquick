@@ -292,12 +292,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   min-width: 0; min-height: 0; padding: 22px 24px; overflow-y: auto;
   display: flex; flex-direction: column; gap: 18px;
 }
-.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.page-head .title { display: flex; align-items: flex-start; gap: 12px; }
-.page-head .title > .icon { width: 30px; height: 30px; margin-top: 2px; color: var(--navy-700); }
-.page-head h1 { font-size: 1.45rem; line-height: 1.2; font-weight: 700; color: var(--navy-900); letter-spacing: -.015em; }
-.page-head p { margin-top: 4px; font-size: .9rem; color: var(--ink-2); max-width: 52em; }
-
 .chat-card {
   flex: 1; min-height: 0;
   display: flex; flex-direction: column;
@@ -392,7 +386,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .user-btn .who small { max-width: 7em; }
 }
 @media (max-width: 560px) {
-  .page-head { flex-direction: column; }
   .user-btn .who { display: none; }
   .user-btn .chev { display: none; }
   .user-btn { padding: 6px; border-radius: 50%; }
