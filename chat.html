@@ -19,6 +19,11 @@
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
@@ -58,6 +63,7 @@
       <aside class="sidebar" aria-label="Navigasi ruang kerja">
         <nav>
           <button class="nav-item" id="nav-assistant" type="button" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Pembantu AI e-Tanya</button>
+          <button class="nav-item" id="nav-drafts" type="button"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Draf Saya</button>
           <button class="nav-item" id="nav-guide" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Panduan Pengguna</button>
         </nav>
       </aside>
@@ -100,7 +106,7 @@
               <span class="guide-step" aria-hidden="true">4</span>
               <div>
                 <h3>Gunakan cadangan prompt</h3>
-                <p>Pilih cadangan dalam panel Cadangan Prompt untuk terus menghantarnya kepada agent. Cadangan susulan dikemas kini apabila anda menghantar cadangan melalui panel ini.</p>
+                <p>Pilih prompt urusan Parlimen di panel kanan untuk terus menghantarnya kepada agent. Cadangan susulan dikemas kini apabila anda menghantar prompt melalui panel ini.</p>
               </div>
             </article>
             <article class="guide-card">
@@ -110,16 +116,58 @@
                 <p>Minta agent memperkemas susunan atau bahasa pertanyaan. Semak semula nama, tarikh, angka dan fakta dengan sumber rasmi sebelum menggunakan draf.</p>
               </div>
             </article>
+            <article class="guide-card">
+              <span class="guide-step" aria-hidden="true">6</span>
+              <div>
+                <h3>Simpan draf secara manual</h3>
+                <p>Salin jawapan daripada chat, buka <strong>Draf Saya</strong>, kemudian tampal dan simpan. Draf disimpan dalam browser pada peranti ini sahaja.</p>
+              </div>
+            </article>
           </div>
           <p class="guide-note">Jangan masukkan kata laluan atau maklumat sulit ke dalam chat. Untuk kembali, pilih <strong>Pembantu AI e-Tanya</strong> pada menu kiri.</p>
           <button id="guide-start-chat" class="btn-primary guide-start-chat" type="button">Buka Pembantu AI e-Tanya</button>
         </section>
+        <section id="draft-view" class="draft-view" aria-labelledby="draft-title" hidden>
+          <header class="draft-header">
+            <p class="guide-eyebrow">Ruang kerja peribadi</p>
+            <h2 id="draft-title" tabindex="-1">Draf Saya</h2>
+            <p>Salin jawapan daripada chat dan tampal di sini untuk disunting atau disimpan. Kandungan tidak diambil secara automatik daripada Amazon Quick.</p>
+          </header>
+          <div class="draft-workspace">
+            <section class="draft-editor-panel" aria-label="Editor draf">
+              <div class="draft-field">
+                <label for="draft-name">Tajuk draf</label>
+                <input id="draft-name" type="text" maxlength="120" placeholder="Contoh: Soalan bertulis mengenai bekalan air">
+              </div>
+              <div class="draft-field">
+                <label for="draft-content">Kandungan</label>
+                <textarea id="draft-content" rows="16" placeholder="Tampal atau tulis draf anda di sini..."></textarea>
+              </div>
+              <p id="draft-status" class="draft-status" role="status" aria-live="polite">Draf disimpan dalam browser pada peranti ini sahaja.</p>
+              <div class="draft-actions">
+                <button id="save-draft" class="btn-primary draft-save" type="button"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Simpan draf</button>
+                <button id="copy-draft" class="draft-action-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Salin kandungan</button>
+                <button id="download-draft" class="draft-action-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Muat turun .txt</button>
+                <button id="new-draft" class="draft-action-btn" type="button">Draf baharu</button>
+              </div>
+            </section>
+            <aside class="draft-list-panel" aria-labelledby="draft-list-title">
+              <header>
+                <h3 id="draft-list-title">Draf tersimpan</h3>
+                <span id="draft-count" class="draft-count">0</span>
+              </header>
+              <p id="draft-empty" class="draft-empty">Belum ada draf. Isi tajuk dan kandungan, kemudian pilih <strong>Simpan draf</strong>.</p>
+              <ul id="draft-list" class="draft-list"></ul>
+            </aside>
+          </div>
+        </section>
       </main>
 
-      <aside id="rail" class="rail" aria-label="Topik dan pautan">
+      <aside id="rail" class="rail" aria-label="Prompt urusan Parlimen">
         <section class="card">
-          <h2><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Pautan Pantas</h2>
-          <h3 class="prompt-title">Cadangan Prompt</h3>
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Urusan Parlimen</h2>
+          <h3 class="prompt-title">Prompt pantas</h3>
+          <p class="prompt-help">Pilih untuk terus menghantar arahan kepada Pembantu AI e-Tanya.</p>
           <div id="prompt-list" class="prompt-list" aria-live="polite"></div>
         </section>
       </aside>
@@ -139,12 +187,21 @@
   const pageTitle = document.getElementById("page-title");
   const chatView = document.getElementById("chat-view");
   const guideView = document.getElementById("guide-view");
+  const draftView = document.getElementById("draft-view");
   const rail = document.getElementById("rail");
   const navAssistant = document.getElementById("nav-assistant");
   const navGuide = document.getElementById("nav-guide");
+  const navDrafts = document.getElementById("nav-drafts");
+  const draftName = document.getElementById("draft-name");
+  const draftContent = document.getElementById("draft-content");
+  const draftStatus = document.getElementById("draft-status");
+  const draftList = document.getElementById("draft-list");
+  const draftEmpty = document.getElementById("draft-empty");
+  const draftCount = document.getElementById("draft-count");
   const embedUrl = sessionStorage.getItem("etanyaEmbedUrl");
   const username = sessionStorage.getItem("etanyaUsername") || "Pengguna berdaftar";
   const queryHistoryKey = "etanyaRecentQueries";
+  const draftStorageKey = "etanyaDrafts:" + username.toLowerCase();
 
   sessionStorage.removeItem("etanyaEmbedUrl");
 
@@ -162,6 +219,21 @@
   let chatFailed = false;
   let promptSending = false;
   let toastTimer = null;
+  let savedDrafts = [];
+  let currentDraftId = null;
+  let draftDirty = false;
+  let draftStorageReady = true;
+
+  try {
+    savedDrafts = loadSavedDrafts();
+  } catch (error) {
+    draftStorageReady = false;
+    document.getElementById("save-draft").disabled = true;
+    draftStatus.textContent = "Draf tersimpan tidak dapat dibaca. Data lama tidak diubah; sila periksa storan browser.";
+    draftEmpty.textContent = "Senarai draf tidak dapat dibaca daripada storan browser.";
+    console.error("Could not load saved drafts.", error);
+  }
+  renderDraftList();
 
   function showToast(text) {
     toast.textContent = text;
@@ -172,19 +244,30 @@
 
   function showWorkspaceView(view) {
     const showGuide = view === "guide";
-    chatView.hidden = showGuide;
+    const showDrafts = view === "drafts";
+    chatView.hidden = showGuide || showDrafts;
     guideView.hidden = !showGuide;
-    rail.hidden = showGuide;
+    draftView.hidden = !showDrafts;
+    rail.hidden = showGuide || showDrafts;
     bodyLayout.classList.toggle("guide-mode", showGuide);
+    bodyLayout.classList.toggle("draft-mode", showDrafts);
 
     if (showGuide) {
       pageTitle.textContent = "Panduan Pengguna e-Tanya";
       navAssistant.removeAttribute("aria-current");
+      navDrafts.removeAttribute("aria-current");
       navGuide.setAttribute("aria-current", "page");
       document.getElementById("guide-title").focus();
+    } else if (showDrafts) {
+      pageTitle.textContent = "Draf Saya";
+      navAssistant.removeAttribute("aria-current");
+      navGuide.removeAttribute("aria-current");
+      navDrafts.setAttribute("aria-current", "page");
+      document.getElementById("draft-title").focus();
     } else {
       pageTitle.textContent = "Pembantu AI e-Tanya";
       navGuide.removeAttribute("aria-current");
+      navDrafts.removeAttribute("aria-current");
       navAssistant.setAttribute("aria-current", "page");
       document.getElementById("main-content").focus();
     }
@@ -219,6 +302,205 @@
     sessionStorage.setItem(queryHistoryKey, JSON.stringify(queries.slice(0, 5)));
   }
 
+  function isSavedDraft(value) {
+    return value !== null
+      && typeof value === "object"
+      && typeof value.id === "string"
+      && typeof value.title === "string"
+      && typeof value.content === "string"
+      && typeof value.updatedAt === "string";
+  }
+
+  function loadSavedDrafts() {
+    const stored = localStorage.getItem(draftStorageKey);
+    if (!stored) return [];
+
+    const drafts = JSON.parse(stored);
+    if (!Array.isArray(drafts) || !drafts.every(isSavedDraft)) {
+      throw new TypeError("Invalid saved draft data.");
+    }
+    return drafts;
+  }
+
+  function persistSavedDrafts(drafts) {
+    if (!draftStorageReady) {
+      draftStatus.textContent = "Draf tidak dapat disimpan kerana data lama gagal dibaca.";
+      return false;
+    }
+
+    try {
+      localStorage.setItem(draftStorageKey, JSON.stringify(drafts));
+      return true;
+    } catch (error) {
+      draftStatus.textContent = "Draf tidak dapat disimpan. Semak ruang storan browser dan cuba lagi.";
+      console.error("Could not save drafts.", error);
+      return false;
+    }
+  }
+
+  function renderDraftList() {
+    draftList.replaceChildren();
+    const orderedDrafts = savedDrafts.slice().sort((first, second) => second.updatedAt.localeCompare(first.updatedAt));
+    draftCount.textContent = String(orderedDrafts.length);
+    draftEmpty.hidden = orderedDrafts.length > 0;
+
+    orderedDrafts.forEach((draft) => {
+      const item = document.createElement("li");
+      const selectButton = document.createElement("button");
+      const title = document.createElement("strong");
+      const preview = document.createElement("span");
+      const updated = document.createElement("small");
+      const deleteButton = document.createElement("button");
+      const date = new Date(draft.updatedAt);
+
+      item.className = "draft-list-item";
+      selectButton.className = "draft-list-select";
+      selectButton.type = "button";
+      selectButton.setAttribute("aria-current", String(draft.id === currentDraftId));
+      title.textContent = draft.title;
+      preview.textContent = draft.content.replace(/\s+/g, " ").slice(0, 110);
+      updated.textContent = Number.isNaN(date.getTime())
+        ? "Tarikh tidak diketahui"
+        : "Dikemas kini " + date.toLocaleString("ms-MY", { dateStyle: "medium", timeStyle: "short" });
+      selectButton.append(title, preview, updated);
+      selectButton.addEventListener("click", () => openSavedDraft(draft.id));
+
+      deleteButton.className = "draft-delete";
+      deleteButton.type = "button";
+      deleteButton.textContent = "Padam";
+      deleteButton.setAttribute("aria-label", "Padam draf " + draft.title);
+      deleteButton.addEventListener("click", () => deleteSavedDraft(draft.id));
+
+      item.append(selectButton, deleteButton);
+      draftList.append(item);
+    });
+  }
+
+  function setDraftStatus(message) {
+    draftStatus.textContent = message;
+  }
+
+  function hasUnsavedDraftChanges() {
+    return draftDirty && !window.confirm("Perubahan draf belum disimpan. Teruskan tanpa menyimpan?");
+  }
+
+  function startNewDraft() {
+    if (hasUnsavedDraftChanges()) return;
+
+    currentDraftId = null;
+    draftDirty = false;
+    draftName.value = "";
+    draftContent.value = "";
+    setDraftStatus("Draf baharu. Draf disimpan dalam browser pada peranti ini sahaja.");
+    renderDraftList();
+    draftName.focus();
+  }
+
+  function openSavedDraft(draftId) {
+    if (hasUnsavedDraftChanges()) return;
+    const draft = savedDrafts.find((item) => item.id === draftId);
+    if (!draft) return;
+
+    currentDraftId = draft.id;
+    draftDirty = false;
+    draftName.value = draft.title;
+    draftContent.value = draft.content;
+    setDraftStatus("Draf dibuka. Simpan perubahan selepas menyunting.");
+    renderDraftList();
+  }
+
+  function saveCurrentDraft() {
+    const title = draftName.value.trim();
+    const content = draftContent.value.trim();
+    if (!title) {
+      setDraftStatus("Masukkan tajuk draf dahulu.");
+      draftName.focus();
+      return;
+    }
+    if (!content) {
+      setDraftStatus("Masukkan atau tampal kandungan draf dahulu.");
+      draftContent.focus();
+      return;
+    }
+
+    const now = new Date().toISOString();
+    const draft = { id: currentDraftId || createDraftId(), title, content, updatedAt: now };
+    const nextDrafts = currentDraftId
+      ? savedDrafts.map((item) => item.id === currentDraftId ? draft : item)
+      : [draft, ...savedDrafts];
+
+    if (!persistSavedDrafts(nextDrafts)) return;
+    savedDrafts = nextDrafts;
+    currentDraftId = draft.id;
+    draftDirty = false;
+    setDraftStatus("Draf berjaya disimpan pada browser ini.");
+    renderDraftList();
+    showToast("Draf disimpan.");
+  }
+
+  function createDraftId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+
+  function deleteSavedDraft(draftId) {
+    const draft = savedDrafts.find((item) => item.id === draftId);
+    if (currentDraftId === draftId && hasUnsavedDraftChanges()) return;
+    if (!draft || !window.confirm("Padam draf “" + draft.title + "”?")) return;
+
+    const nextDrafts = savedDrafts.filter((item) => item.id !== draftId);
+    if (!persistSavedDrafts(nextDrafts)) return;
+    savedDrafts = nextDrafts;
+
+    if (currentDraftId === draftId) {
+      currentDraftId = null;
+      draftDirty = false;
+      draftName.value = "";
+      draftContent.value = "";
+      setDraftStatus("Draf dipadam.");
+    }
+    renderDraftList();
+    showToast("Draf dipadam.");
+  }
+
+  async function copyDraftContent() {
+    const content = draftContent.value.trim();
+    if (!content) {
+      setDraftStatus("Tiada kandungan untuk disalin.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(content);
+      setDraftStatus("Kandungan draf disalin.");
+      showToast("Kandungan disalin.");
+    } catch (error) {
+      setDraftStatus("Kandungan tidak dapat disalin secara automatik. Pilih dan salin teks secara manual.");
+      console.error("Could not copy draft content.", error);
+    }
+  }
+
+  function downloadDraft() {
+    const title = draftName.value.trim();
+    const content = draftContent.value.trim();
+    if (!title || !content) {
+      setDraftStatus("Isi tajuk dan kandungan sebelum memuat turun draf.");
+      return;
+    }
+
+    const safeTitle = title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-").replace(/\s+/g, "-") || "draf-etanya";
+    const file = new Blob([title + "\r\n\r\n" + content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = safeTitle + ".txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+    setDraftStatus("Draf dimuat turun sebagai fail .txt.");
+  }
+
   function createSuggestion(title, prompt, summary) {
     const button = document.createElement("button");
     const heading = document.createElement("strong");
@@ -240,11 +522,11 @@
 
     if (!previousQuery) {
       [
-        ["Rangka soalan lisan", "Bantu saya merangka soalan lisan Dewan Rakyat mengenai isu yang saya nyatakan. Tanya butiran yang diperlukan sebelum menyediakan draf."],
-        ["Rangka soalan bertulis", "Bantu saya merangka soalan bukan lisan untuk mendapatkan maklumat terperinci tentang isu atau program kerajaan yang saya nyatakan."],
-        ["Semak rekod Parlimen", "Semak sama ada isu yang saya nyatakan pernah dibangkitkan di Parlimen dan ringkaskan rekod berkaitan."],
-        ["Teliti pelaksanaan", "Bantu saya meneliti status pelaksanaan, kemajuan dan cabaran bagi program kerajaan yang saya nyatakan."],
-        ["Perkemas draf soalan", "Saya akan tampal draf soalan Parlimen. Bantu saya memperkemasnya supaya jelas, ringkas dan mengekalkan maksud asal."]
+        ["Soalan lisan", "Bantu saya menyediakan soalan lisan Dewan Rakyat tentang isu yang ingin saya bangkitkan. Tanya dahulu isu, kementerian atau agensi berkaitan, lokasi dan tempoh masa jika maklumat itu belum diberikan. Kemudian cadangkan satu soalan yang jelas dan padat."],
+        ["Soalan bertulis", "Bantu saya menyediakan soalan bertulis kepada Menteri tentang isu yang ingin saya bangkitkan. Kenal pasti maklumat khusus yang perlu diminta, seperti angka, pecahan mengikut lokasi atau tempoh masa. Tanya saya butiran penting yang masih tiada sebelum menyediakan draf."],
+        ["Ucapan atau perbahasan", "Bantu saya merangka isi ucapan atau perbahasan Dewan mengenai isu yang saya nyatakan. Susun pendirian, konteks, kesan kepada rakyat dan cadangan tindakan; tanya saya isu serta tempoh ucapan jika belum dinyatakan. Jangan mereka fakta atau statistik."],
+        ["Nota taklimat isu", "Sediakan nota taklimat ringkas untuk persediaan urusan Parlimen berdasarkan isu yang saya berikan: latar belakang, perkara utama, pihak atau kementerian berkaitan, soalan yang wajar dibangkitkan dan maklumat yang masih perlu disahkan. Nyatakan dengan jelas jika sumber atau fakta tidak mencukupi."],
+        ["Soalan susulan Menteri", "Bantu saya menyediakan soalan susulan berdasarkan isu atau jawapan Menteri yang saya berikan. Fokus pada komitmen, garis masa, pelaksanaan atau ukuran hasil; jangan ulang soalan asal dan jangan tambah fakta yang tidak diberikan."]
       ].forEach(([title, prompt]) => createSuggestion(title, prompt));
       return;
     }
@@ -375,8 +657,19 @@
 
   /* Navigasi */
   navAssistant.addEventListener("click", () => showWorkspaceView("assistant"));
+  navDrafts.addEventListener("click", () => showWorkspaceView("drafts"));
   navGuide.addEventListener("click", () => showWorkspaceView("guide"));
   document.getElementById("guide-start-chat").addEventListener("click", () => showWorkspaceView("assistant"));
+  document.getElementById("save-draft").addEventListener("click", saveCurrentDraft);
+  document.getElementById("copy-draft").addEventListener("click", copyDraftContent);
+  document.getElementById("download-draft").addEventListener("click", downloadDraft);
+  document.getElementById("new-draft").addEventListener("click", startNewDraft);
+  [draftName, draftContent].forEach((field) => {
+    field.addEventListener("input", () => {
+      draftDirty = true;
+      setDraftStatus("Perubahan belum disimpan.");
+    });
+  });
   document.getElementById("bell").addEventListener("click", () => showToast("Tiada notifikasi baharu."));
 
   /* Menu pengguna */
@@ -396,9 +689,15 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !userPop.hidden) { toggleUserMenu(false); userBtn.focus(); }
   });
+  window.addEventListener("beforeunload", (event) => {
+    if (!draftDirty) return;
+    event.preventDefault();
+    event.returnValue = "";
+  });
 
   /* Log keluar */
   document.getElementById("logout").addEventListener("click", async () => {
+    if (draftDirty && !window.confirm("Perubahan draf belum disimpan. Log keluar tanpa menyimpan?")) return;
     if (quickChatExperience) {
       try {
         await quickChatExperience.close();
