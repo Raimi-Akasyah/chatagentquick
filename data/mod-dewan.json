@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "demo": true,
+    "note": "Simulasi dengan data contoh. Versi sebenar memerlukan suapan audio rasmi Dewan dan kebenaran penggunaan peranti.",
+    "house": "Dewan Rakyat",
+    "session": "Waktu Pertanyaan-pertanyaan bagi Jawab Lisan",
+    "radarIssueId": "air-lembah-klang"
+  },
+  "queue": [
+    { "no": 10, "topic": "Harga beras tempatan", "status": "Sedang dijawab" },
+    { "no": 11, "topic": "Penipuan dalam talian warga emas", "status": "Sedang dijawab" },
+    { "no": 12, "topic": "Bekalan air Lembah Klang", "status": "Giliran anda", "mine": true }
+  ],
+  "question": {
+    "no": 12,
+    "type": "Lisan",
+    "topic": "Bekalan air Lembah Klang",
+    "intro": "minta Menteri menyatakan:",
+    "parts": [
+      { "id": "a", "text": "punca gangguan bekalan air berulang di Lembah Klang sepanjang tahun 2026; dan" },
+      { "id": "b", "text": "tarikh siap projek loji rawatan air baharu serta jumlah peruntukan yang telah dibelanjakan." }
+    ],
+    "keywords": ["loji", "air", "bekalan", "rm1.2", "peruntukan", "dibelanjakan", "tarikh", "beroperasi"]
+  },
+  "answerTree": [
+    { "id": "A", "label": "Menteri beri tarikh siap", "prepared": "Tanya jaminan bekalan sementara sehingga tarikh itu.", "option": "kawasan" },
+    { "id": "B", "label": "Menteri elak tarikh: \"mengikut jadual\"", "prepared": "Desak bulan dan tahun loji beroperasi.", "option": "tarikh" },
+    { "id": "C", "label": "Menteri sebut peruntukan sahaja", "prepared": "Tanya berapa yang benar-benar dibelanjakan.", "option": "angka" },
+    { "id": "D", "label": "Menteri salahkan pihak negeri", "prepared": "Tanya siapa bertanggungjawab dan pelan penyelarasan.", "option": "kawasan" }
+  ],
+  "transcript": [
+    {
+      "text": "Terima kasih, Tuan Yang di-Pertua. Gangguan bekalan air sepanjang tahun ini berpunca daripada kerja menaik taraf paip utama dan pencemaran sumber air mentah.",
+      "covers": ["a"],
+      "match": { "A": 22, "B": 28, "C": 24, "D": 26 }
+    },
+    {
+      "text": "Kerajaan telah meluluskan peruntukan sebanyak RM1.2 bilion untuk menaik taraf sistem bekalan air di Lembah Klang.",
+      "gap": { "id": "angka", "part": "b", "label": "RM1.2 bilion ialah peruntukan, bukan perbelanjaan", "tone": "serious" },
+      "fact": { "claim": "RM1.2 bilion diluluskan", "check": "Data contoh: hanya RM310 juta (26%) dibelanjakan setakat Jun 2026." },
+      "unlocks": "angka",
+      "match": { "A": 10, "B": 24, "C": 58, "D": 8 }
+    },
+    {
+      "text": "Projek loji rawatan air baharu sedang berjalan mengikut jadual dan akan memberi manfaat kepada lebih 500,000 isi rumah.",
+      "gap": { "id": "tarikh", "part": "b", "label": "Bahagian (b) tidak dijawab: tiada tarikh siap", "tone": "critical" },
+      "fact": { "claim": "\"Mengikut jadual\"", "check": "Data contoh: tarikh siap asal Disember 2025, sudah dilanjutkan dua kali." },
+      "watch": "Menteri tak jawab tarikh",
+      "unlocks": "tarikh",
+      "match": { "A": 2, "B": 87, "C": 9, "D": 2 }
+    },
+    {
+      "text": "Kementerian juga sedang memperkukuh pemantauan sumber air mentah bersama pihak berkuasa negeri.",
+      "gap": { "id": "kawasan", "label": "Tiada pecahan atau pelan mengikut kawasan", "tone": "warning" },
+      "unlocks": "kawasan",
+      "match": { "A": 2, "B": 84, "C": 4, "D": 10 }
+    },
+    {
+      "text": "Sekian, terima kasih.",
+      "end": true,
+      "match": { "A": 2, "B": 85, "C": 4, "D": 9 }
+    }
+  ],
+  "prefix": "Terima kasih, Tuan Yang di-Pertua.",
+  "options": [
+    {
+      "id": "tarikh",
+      "label": "Tarikh",
+      "angle": "Desak tarikh siap yang tidak dijawab",
+      "variants": {
+        "asal": "Menteri menyatakan projek loji ini berjalan mengikut jadual, tetapi tidak menyebut tarikh. Bolehkah Menteri nyatakan bulan dan tahun loji ini akan mula membekalkan air kepada pengguna?",
+        "tegas": "Rakyat di kawasan saya sudah tiga hari bergantung pada lori tangki. Mengikut jadual tidak menjawab soalan saya. Pada bulan dan tahun berapakah loji ini akan beroperasi?",
+        "pendek": "Bilakah loji ini akan mula membekalkan air kepada pengguna, bulan dan tahun?",
+        "gabung": "Bilakah loji ini akan beroperasi? Dan daripada RM1.2 bilion itu, berapa yang sudah dibelanjakan?"
+      }
+    },
+    {
+      "id": "angka",
+      "label": "Angka",
+      "angle": "Peruntukan lawan perbelanjaan sebenar",
+      "variants": {
+        "asal": "Daripada RM1.2 bilion yang disebut, berapakah jumlah yang telah benar-benar dibelanjakan setakat hari ini, bukan sekadar diperuntukkan?",
+        "tegas": "Peruntukan bukan perbelanjaan. Daripada RM1.2 bilion itu, berapa ringgit yang sudah sampai ke tapak projek setakat hari ini?",
+        "pendek": "Berapakah daripada RM1.2 bilion itu yang telah dibelanjakan setakat ini?"
+      }
+    },
+    {
+      "id": "kawasan",
+      "label": "Kawasan",
+      "angle": "Bawa ke kawasan YB",
+      "variants": {
+        "asal": "Sementara menunggu loji siap, apakah pelan bekalan air sementara untuk kawasan yang paling kerap terputus bekalan, termasuk kawasan saya?",
+        "tegas": "Kawasan saya terputus bekalan air lima kali tahun ini. Apakah pelan bekalan sementara yang Menteri boleh janjikan untuk kawasan ini mulai bulan ini?",
+        "pendek": "Apakah pelan bekalan air sementara untuk kawasan saya sebelum loji siap?"
+      }
+    }
+  ],
+  "tweakLabels": {
+    "asal": "Asal",
+    "tegas": "Lebih tegas",
+    "pendek": "Lebih pendek",
+    "gabung": "Gabung dua soalan"
+  },
+  "researcherNote": {
+    "afterSeconds": 8,
+    "from": "Penyelidik pejabat",
+    "text": "Sebut lori tangki tiga hari: ada 46 aduan kawasan semalam (contoh)."
+  },
+  "planB": "Jika Menteri sekali lagi tidak memberi tarikh: \"Adakah ini bermakna kementerian sendiri belum ada tarikh siap?\"",
+  "rules": {
+    "maxWords": 45,
+    "wordsPerSecond": 2.2
+  }
+}

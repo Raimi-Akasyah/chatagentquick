@@ -28,10 +28,27 @@ Chat history controls are enabled in the embedded panel. Start a new conversatio
 
 The browser receives the Quick Chat embed URL from the login Lambda. The embedding SDK sets `agentOptions.fixedAgentId` to `c3e2e48f-6e3b-4847-bf48-615420527585` so the chat is locked to the new e-Tanya agent. The Lambda-generated embed URL and Quick account must have permission to access this agent; if not, Quick Chat may fail to load. Verify the agent ID and embedding permissions in Quick administration. The visible `UNKNOWN` assistant label is not an agent identity.
 
+## Radar Isu and Mod Dewan (demo templates)
+
+Both views are front-end templates filled with **made-up sample data**. Every screen labels the data as sample data.
+
+- **Radar Isu** (`js/radar-isu.js`, data in `data/radar-isu.json`) plots rising issues by momentum score and sector. It filters by "Kawasan saya", "Dalam Dewan hari ini" or "Dari perbualan", and shows each issue's trend, sentiment, sources and link to Parliament. Buttons send the issue context to the Quick agent through `sendPrompt`, or save a summary to Draf Saya. A Radar card in the chat's right-hand panel shows the hottest issues. When a prompt sent through the portal matches an issue's keywords, it shows that issue instead.
+- **Mod Dewan** (`js/mod-dewan.js`, data in `data/mod-dewan.json`) simulates the supplementary-question moment:
+  - order-paper countdown;
+  - the Minister's answer, played line by line;
+  - gap detection, a fact check and the answer-tree match;
+  - a 30-second timer and three ready-made questions;
+  - teleprompter, one-tap edits and a rules check (one question, related, not a speech);
+  - Plan B and a researcher note.
+  
+  The result can be saved to Draf Saya or sent to the Quick agent for review.
+- **Production path:** keep the JSON shape and replace each `DATA_URL` with an API endpoint (for example API Gateway + Lambda in front of a scheduled ingestion pipeline and Amazon Bedrock). The "Cara Radar Isu dibina" section in the Radar view lists the intended pipeline.
+- **Limit:** "Dari perbualan" only sees prompts sent through the portal's buttons. Text typed directly into the Quick composer is not exposed by the embedding SDK.
+
 ## Reka bentuk (log masuk + chat)
 
 - Gaya visual mengikut mockup e-Tanya: navy, emas, biru lembut. Font Geist (Google Fonts).
 - `Coat_of_arms_of_Malaysia.svg` ialah jata negara, manakala `Parliament_Of_Malaysia.svg.webp` ialah logo Parlimen. Kedua-duanya digunakan dalam lockup halaman log masuk dan chat.
 - Latar log masuk menggunakan foto `parlimen-tower-clock-2560x1440.jpg.jpeg` pada kelegapan penuh dengan gradien biru lembut di langit.
 - Chat Quick menggunakan keseluruhan bingkai yang lebih tinggi, tanpa penskalaan iframe, supaya respons lebih mudah dibaca.
-- Menu sisi menyediakan Pembantu AI e-Tanya, Draf Saya dan Panduan Pengguna. Panel kanan chat menyediakan prompt khusus urusan Parlimen yang terus dihantar kepada agent.
+- Menu sisi menyediakan Pembantu AI e-Tanya, Radar Isu (demo), Mod Dewan (demo), Draf Saya dan Panduan Pengguna. Panel kanan chat menyediakan prompt khusus urusan Parlimen yang terus dihantar kepada agent, serta kad Radar Isu.
