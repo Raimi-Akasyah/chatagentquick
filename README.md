@@ -47,7 +47,7 @@ Both views are front-end templates filled with **made-up sample data**. Every sc
 
 ## Reka bentuk (log masuk + chat)
 
-- Gaya visual mengikut mockup e-Tanya: navy, emas, biru lembut. Font Geist (Google Fonts).
+- Gaya visual mengikut mockup e-Tanya: navy, emas, biru lembut. Portal menggunakan system font stack yang sama seperti Bootstrap pada laman rasmi Parlimen Malaysia. Font di dalam iframe Amazon Quick dikawal oleh Quick.
 - `Coat_of_arms_of_Malaysia.svg` ialah jata negara, manakala `Parliament_Of_Malaysia.svg.webp` ialah logo Parlimen. Kedua-duanya digunakan dalam lockup halaman log masuk dan chat.
 - Latar log masuk menggunakan foto `parlimen-tower-clock-2560x1440.jpg.jpeg` pada kelegapan penuh dengan gradien biru lembut di langit.
 - Chat Quick menggunakan keseluruhan bingkai yang lebih tinggi, tanpa penskalaan iframe, supaya respons lebih mudah dibaca.
