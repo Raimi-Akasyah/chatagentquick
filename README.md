@@ -18,7 +18,7 @@ The portal domain must be whitelisted manually in the Amazon Quick allowed embed
 
 ## Pautan Parlimen dan semakan AI
 
-- Halaman log masuk menyediakan pautan terus ke senarai Ahli Dewan Rakyat, Ahli Dewan Negara dan takwim rasmi Parlimen. Makluman “Persidangan seterusnya: Khamis” ialah nota yang perlu disahkan dan dikemas kini berdasarkan takwim rasmi; ia bukan tarikh dinamik.
+- Halaman log masuk menyediakan pautan terus ke senarai Ahli Dewan Rakyat dan Ahli Dewan Negara.
 - Ruang chat memaparkan peringatan bahawa kandungan AI ialah draf bantuan dan pengguna perlu menyemak fakta, sumber serta pematuhan sebelum digunakan. Teks ini ialah panduan penggunaan, bukan nasihat undang-undang atau pengganti semakan rasmi.
 
 ## Quick Chat behaviour

@@ -123,7 +123,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-shadow: 0 1px 3px rgba(4, 23, 48, .95), 0 0 8px rgba(4, 23, 48, .8);
 }
 
-.login-card, .member-shortcuts, .sitting-note { max-width: 500px; }
+.login-card, .member-shortcuts { max-width: 500px; }
 .login-card {
   background: var(--surface); color: var(--ink);
   border-radius: var(--radius-lg); padding: 28px;
@@ -195,17 +195,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .member-shortcut strong { font-size: .79rem; line-height: 1.25; }
 .member-shortcut small { margin-top: 3px; color: var(--ink-2); font-size: .68rem; }
 .member-shortcut .shortcut-arrow { width: 16px; height: 16px; color: var(--ink-3); }
-.sitting-note {
-  max-width: 500px; display: flex; align-items: flex-start; gap: 9px;
-  padding: 10px 12px; color: var(--navy-900); background: rgba(255, 255, 255, .94);
-  border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
-  font-size: .78rem; box-shadow: 0 12px 28px -22px rgba(2, 12, 32, .7);
-}
-.sitting-note > .icon { width: 18px; height: 18px; margin-top: 1px; color: var(--navy-700); }
-.sitting-note strong, .sitting-note small { display: block; }
-.sitting-note small { margin-top: 2px; color: var(--ink-2); font-size: .7rem; }
-.sitting-note a { color: var(--blue-ink); text-underline-offset: 2px; }
-
 .login-foot {
   background: var(--navy-950); color: rgba(255, 255, 255, .8);
   text-align: center; padding: 14px 20px; font-size: .78rem;
@@ -213,10 +202,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .login-foot span { margin: 0 8px; opacity: .5; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.login-copy, .login-card, .member-shortcuts, .sitting-note { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+.login-copy, .login-card, .member-shortcuts { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
 .login-card { animation-delay: .12s; }
 .member-shortcuts { animation-delay: .2s; }
-.sitting-note { animation-delay: .24s; }
 
 @media (max-width: 900px) {
   .login-bg {
@@ -543,7 +531,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .login-copy { width: 100%; text-align: center; }
 .gold-rule { margin-left: auto; margin-right: auto; }
 .login-copy p { margin-left: auto; margin-right: auto; }
-.login-card, .member-shortcuts, .sitting-note { width: min(100%, 500px); }
+.login-card, .member-shortcuts { width: min(100%, 500px); }
 
 /* ==========================================================================
    RADAR ISU + MOD DEWAN (demo)
