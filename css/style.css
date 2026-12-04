@@ -123,7 +123,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-shadow: 0 1px 3px rgba(4, 23, 48, .95), 0 0 8px rgba(4, 23, 48, .8);
 }
 
-.login-card, .benefits { max-width: 500px; }
+.login-card, .member-shortcuts, .sitting-note { max-width: 500px; }
 .login-card {
   background: var(--surface); color: var(--ink);
   border-radius: var(--radius-lg); padding: 28px;
@@ -178,17 +178,33 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .link-btn:hover { color: var(--primary-hover); }
 
-.benefits {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  background: rgba(255, 255, 255, .94); color: var(--ink);
-  border-radius: var(--radius); box-shadow: 0 18px 40px -22px rgba(2, 12, 32, .6);
+.member-shortcuts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  max-width: 500px;
 }
-.benefits li {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 16px 12px; text-align: center; font-size: .78rem; font-weight: 600; line-height: 1.3;
+.member-shortcut {
+  min-width: 0; display: flex; align-items: center; gap: 10px; padding: 12px;
+  color: var(--navy-900); background: rgba(255, 255, 255, .96);
+  border: 1px solid rgba(255, 255, 255, .65); border-radius: var(--radius);
+  text-decoration: none; box-shadow: 0 12px 28px -20px rgba(2, 12, 32, .7);
 }
-.benefits li + li { border-left: 1px solid var(--line); }
-.benefits .icon { width: 24px; height: 24px; color: var(--navy-700); }
+.member-shortcut:hover { background: #fff; transform: translateY(-1px); }
+.member-shortcut > .icon { width: 22px; height: 22px; color: var(--navy-700); }
+.member-shortcut span { flex: 1; min-width: 0; }
+.member-shortcut strong, .member-shortcut small { display: block; }
+.member-shortcut strong { font-size: .79rem; line-height: 1.25; }
+.member-shortcut small { margin-top: 3px; color: var(--ink-2); font-size: .68rem; }
+.member-shortcut .shortcut-arrow { width: 16px; height: 16px; color: var(--ink-3); }
+.sitting-note {
+  max-width: 500px; display: flex; align-items: flex-start; gap: 9px;
+  padding: 10px 12px; color: var(--navy-900); background: rgba(255, 255, 255, .94);
+  border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+  font-size: .78rem; box-shadow: 0 12px 28px -22px rgba(2, 12, 32, .7);
+}
+.sitting-note > .icon { width: 18px; height: 18px; margin-top: 1px; color: var(--navy-700); }
+.sitting-note strong, .sitting-note small { display: block; }
+.sitting-note small { margin-top: 2px; color: var(--ink-2); font-size: .7rem; }
+.sitting-note a { color: var(--blue-ink); text-underline-offset: 2px; }
 
 .login-foot {
   background: var(--navy-950); color: rgba(255, 255, 255, .8);
@@ -197,9 +213,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .login-foot span { margin: 0 8px; opacity: .5; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.login-copy, .login-card, .benefits { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+.login-copy, .login-card, .member-shortcuts, .sitting-note { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
 .login-card { animation-delay: .12s; }
-.benefits { animation-delay: .24s; }
+.member-shortcuts { animation-delay: .2s; }
+.sitting-note { animation-delay: .24s; }
 
 @media (max-width: 900px) {
   .login-bg {
@@ -209,7 +226,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 520px) {
   .login-card { padding: 22px; }
-  .benefits li { font-size: .72rem; padding: 14px 8px; }
+  .member-shortcuts { grid-template-columns: 1fr; }
+  .member-shortcut { padding: 10px 12px; }
 }
 
 /* ==========================================================================
@@ -399,6 +417,15 @@ ul { margin: 0; padding: 0; list-style: none; }
   overflow: hidden;
 }
 
+.responsibility-note {
+  flex: none; display: flex; align-items: flex-start; gap: 9px;
+  margin-bottom: 10px; padding: 9px 12px;
+  color: var(--gold-ink); background: var(--gold-soft);
+  border: 1px solid #f1dfb4; border-radius: var(--radius-sm);
+  font-size: .78rem; line-height: 1.45;
+}
+.responsibility-note .icon { width: 18px; height: 18px; margin-top: 1px; }
+
 .chat-frame { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--surface); }
 .et-quickchat-embed-frame {
   width: 100%; height: 100%; border: 0; display: block;
@@ -507,8 +534,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .form-msg:empty { display: none; }
   .btn-primary { height: 44px; font-size: .94rem; }
   .link-btn { margin-top: 8px; padding-top: 2px; padding-bottom: 2px; font-size: .84rem; }
-  .benefits li { gap: 5px; padding: 10px 8px; font-size: .7rem; }
-  .benefits .icon { width: 20px; height: 20px; }
+  .member-shortcut { padding: 10px; }
+  .member-shortcut strong { font-size: .74rem; }
   .login-foot { padding-top: 10px; padding-bottom: 10px; }
 }
 
@@ -516,7 +543,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .login-copy { width: 100%; text-align: center; }
 .gold-rule { margin-left: auto; margin-right: auto; }
 .login-copy p { margin-left: auto; margin-right: auto; }
-.login-card, .benefits { width: min(100%, 500px); }
+.login-card, .member-shortcuts, .sitting-note { width: min(100%, 500px); }
 
 /* ==========================================================================
    RADAR ISU + MOD DEWAN (demo)
