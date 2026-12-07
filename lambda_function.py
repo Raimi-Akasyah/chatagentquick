@@ -4,6 +4,7 @@ import boto3
 from difflib import SequenceMatcher
 from datetime import datetime
 import uuid
+import base64
 
 qs = boto3.client("quicksight", region_name="ap-southeast-2")
 s3 = boto3.client("s3", region_name="ap-southeast-2")
@@ -186,62 +187,179 @@ def handle_submit_question(body, username, mp_data):
         })
 
 
-def handle_agent_submit(body):
-    """Submission from the Amazon Quick chat agent (OpenAPI action).
-    The agent knows the MP name/constituency from context, not the password."""
-    question_text = (body.get("question") or "").strip()
-    mp_name = (body.get("mpName") or "").strip() or "Ahli Parlimen"
-    constituency = (body.get("constituency") or "").strip()
-    question_type = (body.get("questionType") or "lisan").strip().lower()
-    force = str(body.get("forceSubmit", "false")).lower() == "true"
+def _result(status, success, message, dup=None, question_id=""):
+    dup = dup or {}
+    return {
+        "status": status,
+        "success": success,
+        "similarity": dup.get("similarity", 0),
+        "matchedMpName": dup.get("matchedMpName") or "",
+        "matchedQuestion": dup.get("matchedQuestion") or "",
+        "questionId": question_id,
+        "message": message,
+    }
 
+
+def evaluate_question(args, save):
+    """Duplicate check shared by the REST route and the MCP tools.
+    save=False only checks. save=True checks, then records the question if unique."""
+    question_text = str(args.get("question") or "").strip()
     if not question_text:
-        return resp(400, {"status": "error", "success": False,
-                          "message": "Soalan tidak boleh kosong."})
+        return _result("error", False, "Soalan tidak boleh kosong.")
 
     existing_questions = load_questions_from_s3()
     dup = find_duplicate(question_text, existing_questions)
+    force = str(args.get("forceSubmit", "false")).strip().lower() == "true"
 
-    if dup["isDuplicate"] and not force:
-        return resp(200, {
-            "status": "duplicate",
-            "success": False,
-            "similarity": dup["similarity"],
-            "matchedMpName": dup["matchedMpName"] or "",
-            "matchedQuestion": dup["matchedQuestion"] or "",
-            "questionId": "",
-            "message": (f"Soalan ini {dup['similarity']}% sama dengan soalan yang telah "
-                        f"dikemukakan oleh {dup['matchedMpName']}: \"{dup['matchedQuestion']}\". "
-                        "Soalan belum disimpan.")
-        })
+    if dup["isDuplicate"] and not (save and force):
+        return _result("duplicate", False,
+                       f"Soalan ini {dup['similarity']}% sama dengan soalan yang telah dikemukakan oleh "
+                       f"{dup['matchedMpName']}: \"{dup['matchedQuestion']}\". Soalan belum disimpan.",
+                       dup)
+
+    if not save:
+        return _result("unique", True, "Tiada soalan serupa (90% atau lebih) dalam sistem.")
 
     question_data = {
         "mpId": "",
-        "mpName": mp_name,
-        "constituency": constituency,
+        "mpName": str(args.get("mpName") or "").strip() or "Ahli Parlimen",
+        "constituency": str(args.get("constituency") or "").strip(),
         "question": question_text,
-        "type": question_type,
+        "type": str(args.get("questionType") or "lisan").strip().lower(),
         "source": "quick-agent",
     }
     if not save_question_to_s3(question_data, existing_questions):
-        return resp(500, {"status": "error", "success": False,
-                          "message": "Gagal menyimpan soalan."})
+        return _result("error", False, "Gagal menyimpan soalan.")
+    return _result("saved", True, "Soalan telah direkodkan dalam sistem e-Tanya.",
+                   question_id=question_data["id"])
 
-    return resp(200, {
-        "status": "saved",
-        "success": True,
-        "similarity": 0,
-        "matchedMpName": "",
-        "matchedQuestion": "",
-        "questionId": question_data["id"],
-        "message": "Soalan telah direkodkan dalam sistem e-Tanya."
-    })
+
+def handle_agent_submit(body):
+    """REST route POST /submit-question (OpenAPI action)."""
+    result = evaluate_question(body, save=True)
+    if result["status"] == "error":
+        code = 400 if not str(body.get("question") or "").strip() else 500
+    else:
+        code = 200
+    return resp(code, result)
+
+
+# ---------------- MCP server (Streamable HTTP, stateless, JSON responses) ----------------
+
+MCP_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+
+MCP_TOOLS = [
+    {
+        "name": "checkQuestion",
+        "title": "Semak pertindihan soalan",
+        "description": ("Semak sama ada draf soalan Parlimen 90 peratus atau lebih serupa dengan soalan yang "
+                        "telah dikemukakan oleh mana-mana Ahli Parlimen. Tidak menyimpan apa-apa. Panggil "
+                        "sebaik sahaja draf soalan siap. status duplicate bermaksud soalan serupa telah wujud "
+                        "(lihat matchedMpName dan matchedQuestion). status unique bermaksud tiada pertindihan."),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "question": {"type": "string", "description": "Teks penuh draf soalan Parlimen."},
+            },
+            "required": ["question"],
+        },
+        "annotations": {"title": "Semak pertindihan soalan", "readOnlyHint": True,
+                        "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "submitQuestion",
+        "title": "Hantar soalan Parlimen",
+        "description": ("Rekod soalan Parlimen dalam sistem e-Tanya selepas Ahli bersetuju menghantar. Menyemak "
+                        "pertindihan dahulu: jika soalan 90 peratus atau lebih serupa dengan soalan sedia ada, "
+                        "soalan tidak disimpan dan status ialah duplicate. status saved bermaksud soalan telah "
+                        "direkodkan."),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "question": {"type": "string", "description": "Teks penuh soalan Parlimen."},
+                "mpName": {"type": "string", "description": "Nama penuh Ahli Parlimen daripada konteks log masuk."},
+                "constituency": {"type": "string", "description": "Kawasan Parlimen Ahli daripada konteks log masuk."},
+                "questionType": {"type": "string", "enum": ["lisan", "bertulis"], "description": "Jenis soalan."},
+                "forceSubmit": {"type": "boolean",
+                                "description": "true hanya jika Ahli jelas mahu tetap menghantar walaupun soalan serupa telah wujud."},
+            },
+            "required": ["question", "mpName"],
+        },
+        "annotations": {"title": "Hantar soalan Parlimen", "readOnlyHint": False,
+                        "destructiveHint": False, "idempotentHint": False, "openWorldHint": False},
+    },
+]
+
+
+def _mcp_http(status, payload=None):
+    return {
+        "statusCode": status,
+        "headers": {"Content-Type": "application/json"},
+        "body": "" if payload is None else json.dumps(payload, ensure_ascii=False),
+    }
+
+
+def _mcp_dispatch(msg):
+    """Handle one JSON-RPC message. Returns a reply, or None for notifications."""
+    if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
+        return {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}}
+    if "method" not in msg or "id" not in msg:
+        return None
+    mid, method, params = msg["id"], msg["method"], msg.get("params") or {}
+    try:
+        if method == "initialize":
+            requested = params.get("protocolVersion")
+            result = {
+                "protocolVersion": requested if requested in MCP_PROTOCOL_VERSIONS else MCP_PROTOCOL_VERSIONS[0],
+                "capabilities": {"tools": {"listChanged": False}},
+                "serverInfo": {"name": "etanya-soalan", "version": "1.0.0"},
+                "instructions": "Alat untuk menyemak pertindihan dan menghantar soalan Parlimen e-Tanya.",
+            }
+        elif method == "ping":
+            result = {}
+        elif method == "tools/list":
+            result = {"tools": MCP_TOOLS}
+        elif method == "tools/call":
+            name = params.get("name")
+            if name not in ("checkQuestion", "submitQuestion"):
+                return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": f"Unknown tool: {name}"}}
+            data = evaluate_question(params.get("arguments") or {}, save=(name == "submitQuestion"))
+            result = {
+                "content": [{"type": "text", "text": data["message"] + "\n" + json.dumps(data, ensure_ascii=False)}],
+                "structuredContent": data,
+                "isError": data["status"] == "error",
+            }
+        else:
+            return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"Method not found: {method}"}}
+        return {"jsonrpc": "2.0", "id": mid, "result": result}
+    except Exception as e:
+        print(f"MCP error: {e}")
+        return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32603, "message": "Internal error"}}
+
+
+def handle_mcp(event, method):
+    if method != "POST":
+        return {"statusCode": 405, "headers": {"Allow": "POST"}, "body": ""}
+    raw = event.get("body") or ""
+    if event.get("isBase64Encoded"):
+        raw = base64.b64decode(raw).decode("utf-8")
+    try:
+        msg = json.loads(raw)
+    except Exception:
+        return _mcp_http(400, {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}})
+    if isinstance(msg, list):
+        replies = [r for r in (_mcp_dispatch(m) for m in msg) if r is not None]
+        return _mcp_http(200, replies) if replies else _mcp_http(202)
+    reply = _mcp_dispatch(msg)
+    return _mcp_http(200, reply) if reply is not None else _mcp_http(202)
 
 
 def lambda_handler(event, context):
     """Main Lambda handler."""
     method = (event.get("httpMethod")
               or event.get("requestContext", {}).get("http", {}).get("method", "POST"))
+    if (event.get("path") or event.get("rawPath") or "/").rstrip("/").endswith("/mcp"):
+        return handle_mcp(event, method)
     if method == "OPTIONS":
         return resp(200, {})
 
