@@ -88,7 +88,6 @@
           <button class="nav-item" id="nav-assistant" type="button" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Pembantu AI e-Tanya</button>
           <button class="nav-item" id="nav-radar" type="button"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>Radar Isu<span class="nav-badge">Demo</span></button>
           <button class="nav-item" id="nav-dewan" type="button"><svg class="icon" aria-hidden="true"><use href="#i-dewan"/></svg>Mod Dewan<span class="nav-badge">Demo</span></button>
-          <button class="nav-item" id="nav-drafts" type="button"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Draf Saya</button>
           <button class="nav-item" id="nav-guide" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Panduan Pengguna</button>
         </nav>
       </aside>
@@ -363,7 +362,6 @@
   const rail = document.getElementById("rail");
   const navAssistant = document.getElementById("nav-assistant");
   const navGuide = document.getElementById("nav-guide");
-  const navDrafts = document.getElementById("nav-drafts");
   const navRadar = document.getElementById("nav-radar");
   const navDewan = document.getElementById("nav-dewan");
   const draftName = document.getElementById("draft-name");
@@ -426,7 +424,6 @@
     assistant: { section: chatView, nav: navAssistant, title: "Pembantu AI e-Tanya", focusId: "main-content", rail: true },
     radar: { section: radarView, nav: navRadar, title: "Radar Isu", focusId: "radar-title", rail: false },
     dewan: { section: dewanView, nav: navDewan, title: "Mod Dewan", focusId: "dewan-title", rail: false },
-    drafts: { section: draftView, nav: navDrafts, title: "Draf Saya", focusId: "draft-title", rail: false },
     guide: { section: guideView, nav: navGuide, title: "Panduan Pengguna e-Tanya", focusId: "guide-title", rail: false }
   };
   let currentView = "assistant";
@@ -958,7 +955,6 @@
   navAssistant.addEventListener("click", () => showWorkspaceView("assistant"));
   navRadar.addEventListener("click", () => showWorkspaceView("radar"));
   navDewan.addEventListener("click", () => showWorkspaceView("dewan"));
-  navDrafts.addEventListener("click", () => showWorkspaceView("drafts"));
   navGuide.addEventListener("click", () => showWorkspaceView("guide"));
   document.getElementById("guide-start-chat").addEventListener("click", () => showWorkspaceView("assistant"));
   document.getElementById("save-draft").addEventListener("click", saveCurrentDraft);
