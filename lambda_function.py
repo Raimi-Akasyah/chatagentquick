@@ -306,6 +306,7 @@ def _mcp_dispatch(msg):
     if "method" not in msg or "id" not in msg:
         return None
     mid, method, params = msg["id"], msg["method"], msg.get("params") or {}
+    print(json.dumps({"mcp_method": method}))
     try:
         if method == "initialize":
             requested = params.get("protocolVersion")
@@ -324,6 +325,8 @@ def _mcp_dispatch(msg):
             if name not in ("checkQuestion", "submitQuestion"):
                 return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": f"Unknown tool: {name}"}}
             data = evaluate_question(params.get("arguments") or {}, save=(name == "submitQuestion"))
+            print(json.dumps({"mcp_tool": name, "status": data["status"], "similarity": data["similarity"],
+                              "matchedMpName": data["matchedMpName"]}, ensure_ascii=False))
             result = {
                 "content": [{"type": "text", "text": data["message"] + "\n" + json.dumps(data, ensure_ascii=False)}],
                 "structuredContent": data,
