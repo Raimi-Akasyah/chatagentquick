@@ -96,7 +96,16 @@
     });
   }
 
+  /* Get MP's constituency dari sessionStorage (set sa chat.html) */
+  const mpConstituency = sessionStorage.getItem("etanyaConstituency") || null;
+
   function matchesFilter(issue) {
+    // Filter by MP's constituency (auto-filter, bukan pilihan user)
+    if (mpConstituency && mpConstituency !== "—") {
+      // If user has constituency, only show issues marked as myArea
+      if (!issue.myArea) return false;
+    }
+    
     if (activeFilter === "myArea") return issue.myArea;
     if (activeFilter === "dewan") return Boolean(issue.dewan);
     if (activeFilter === "chat") return isRelatedToChat(issue);
