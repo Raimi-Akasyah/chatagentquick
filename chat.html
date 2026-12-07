@@ -680,10 +680,8 @@
     setDraftStatus("Draf dimuat turun sebagai fail .txt.");
   }
 
-  function createSuggestion(title, prompt, summary) {
+  function createSuggestion(title, prompt) {
     const button = document.createElement("button");
-    const heading = document.createElement("strong");
-    const description = document.createElement("span");
     
     // Map icons to prompts
     const iconMap = {
@@ -707,13 +705,14 @@
     use.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#" + iconId);
     svg.append(use);
     
-    button.className = "prompt-suggestion";
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    
+    button.className = "prompt-simple";
     button.type = "button";
     button.dataset.prompt = prompt;
     button.disabled = !chatReady || promptSending;
-    heading.textContent = title;
-    description.textContent = summary || prompt;
-    button.append(svg, heading, description);
+    button.append(svg, heading);
     button.addEventListener("click", () => sendPrompt(prompt));
     promptList.append(button);
   }
@@ -761,7 +760,7 @@
         "Berdasarkan isu ini dan konteks perbualan: " + queryContext + ", cadangkan soalan susulan yang menguji komitmen, garis masa atau tindakan seterusnya tanpa mengulang perkara yang telah dibincangkan.",
         "Sediakan langkah susulan untuk isu: “" + queryPreview + "”"
       ]
-    ].forEach(([title, prompt, description]) => createSuggestion(title, prompt, description));
+    ].forEach(([title, prompt]) => createSuggestion(title, prompt));
   }
 
   async function initializeChat(url) {
