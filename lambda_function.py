@@ -186,9 +186,62 @@ def handle_submit_question(body, username, mp_data):
         })
 
 
+def handle_agent_submit(body):
+    """Submission from the Amazon Quick chat agent (OpenAPI action).
+    The agent knows the MP name/constituency from context, not the password."""
+    question_text = (body.get("question") or "").strip()
+    mp_name = (body.get("mpName") or "").strip() or "Ahli Parlimen"
+    constituency = (body.get("constituency") or "").strip()
+    question_type = (body.get("questionType") or "lisan").strip().lower()
+    force = str(body.get("forceSubmit", "false")).lower() == "true"
+
+    if not question_text:
+        return resp(400, {"status": "error", "success": False,
+                          "message": "Soalan tidak boleh kosong."})
+
+    existing_questions = load_questions_from_s3()
+    dup = find_duplicate(question_text, existing_questions)
+
+    if dup["isDuplicate"] and not force:
+        return resp(200, {
+            "status": "duplicate",
+            "success": False,
+            "similarity": dup["similarity"],
+            "matchedMpName": dup["matchedMpName"] or "",
+            "matchedQuestion": dup["matchedQuestion"] or "",
+            "questionId": "",
+            "message": (f"Soalan ini {dup['similarity']}% sama dengan soalan yang telah "
+                        f"dikemukakan oleh {dup['matchedMpName']}: \"{dup['matchedQuestion']}\". "
+                        "Soalan belum disimpan.")
+        })
+
+    question_data = {
+        "mpId": "",
+        "mpName": mp_name,
+        "constituency": constituency,
+        "question": question_text,
+        "type": question_type,
+        "source": "quick-agent",
+    }
+    if not save_question_to_s3(question_data, existing_questions):
+        return resp(500, {"status": "error", "success": False,
+                          "message": "Gagal menyimpan soalan."})
+
+    return resp(200, {
+        "status": "saved",
+        "success": True,
+        "similarity": 0,
+        "matchedMpName": "",
+        "matchedQuestion": "",
+        "questionId": question_data["id"],
+        "message": "Soalan telah direkodkan dalam sistem e-Tanya."
+    })
+
+
 def lambda_handler(event, context):
     """Main Lambda handler."""
-    method = event.get("requestContext", {}).get("http", {}).get("method", "POST")
+    method = (event.get("httpMethod")
+              or event.get("requestContext", {}).get("http", {}).get("method", "POST"))
     if method == "OPTIONS":
         return resp(200, {})
 
@@ -196,6 +249,10 @@ def lambda_handler(event, context):
         body = json.loads(event.get("body") or "{}")
     except Exception:
         return resp(400, {"error": "Permintaan tidak sah / Bad request"})
+
+    path = event.get("path") or event.get("rawPath") or "/"
+    if path.rstrip("/").endswith("/submit-question"):
+        return handle_agent_submit(body)
 
     username = body.get("username", "").lower()
     password = body.get("password", "")
