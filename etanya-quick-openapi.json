@@ -1,14 +1,13 @@
 {
-  "openapi": "3.0.0",
+  "openapi": "3.0.1",
   "info": {
     "title": "E-Tanya Penyerahan Soalan",
     "description": "Menyemak soalan Parlimen dengan soalan yang telah dikemukakan oleh Ahli Parlimen lain dan merekodkannya jika tiada pertindihan.",
-    "version": "1.0.0"
+    "version": "1.0"
   },
   "servers": [
     {
-      "url": "https://zc4rv28acf.execute-api.ap-southeast-2.amazonaws.com/prod",
-      "description": "E-Tanya API"
+      "url": "https://lq1k58qkie.execute-api.ap-southeast-2.amazonaws.com"
     }
   ],
   "paths": {
@@ -16,7 +15,7 @@
       "post": {
         "operationId": "submitQuestion",
         "summary": "Semak pertindihan dan hantar soalan Parlimen",
-        "description": "Gunakan apabila Ahli Parlimen mengesahkan untuk menghantar draf soalan. Operasi ini menyemak sama ada soalan 90 peratus atau lebih serupa dengan soalan yang telah dikemukakan. Jika status ialah duplicate, soalan TIDAK disimpan dan maklumkan Ahli nama Ahli Parlimen serta soalan asal. Jika status ialah saved, soalan telah direkodkan.",
+        "description": "Gunakan apabila Ahli Parlimen meminta untuk menghantar draf soalan. Operasi ini menyemak sama ada soalan 90 peratus atau lebih serupa dengan soalan yang telah dikemukakan oleh mana-mana Ahli Parlimen. Jika status ialah duplicate, soalan TIDAK disimpan; maklumkan peratus persamaan, nama Ahli Parlimen dan soalan asal. Jika status ialah saved, soalan telah direkodkan.",
         "x-amzn-operation-type": "write",
         "requestBody": {
           "required": true,
@@ -30,30 +29,23 @@
                 "properties": {
                   "question": {
                     "type": "string",
-                    "description": "Teks penuh draf soalan Parlimen yang telah disahkan oleh Ahli.",
-                    "x-amzn-form-display-name": "Soalan"
+                    "description": "Teks penuh draf soalan Parlimen yang hendak dihantar."
                   },
                   "mpName": {
                     "type": "string",
-                    "description": "Nama penuh Ahli Parlimen yang menghantar soalan, seperti dalam konteks log masuk.",
-                    "x-amzn-form-display-name": "Nama Ahli Parlimen"
+                    "description": "Nama penuh Ahli Parlimen yang menghantar soalan, daripada konteks log masuk."
                   },
                   "constituency": {
                     "type": "string",
-                    "description": "Kawasan Parlimen Ahli, seperti dalam konteks log masuk.",
-                    "x-amzn-form-display-name": "Kawasan"
+                    "description": "Kawasan Parlimen Ahli, daripada konteks log masuk."
                   },
                   "questionType": {
                     "type": "string",
-                    "description": "Jenis soalan. Gunakan lisan untuk soalan lisan atau bertulis untuk soalan bertulis.",
-                    "enum": ["lisan", "bertulis"],
-                    "x-amzn-form-display-name": "Jenis Soalan"
+                    "description": "Jenis soalan: lisan atau bertulis."
                   },
                   "forceSubmit": {
                     "type": "string",
-                    "description": "Tetapkan true hanya jika Ahli secara jelas mahu tetap menghantar walaupun soalan serupa telah wujud. Lalai false.",
-                    "enum": ["true", "false"],
-                    "x-amzn-form-display-name": "Tetap Hantar"
+                    "description": "Isi true hanya jika Ahli secara jelas mahu tetap menghantar walaupun soalan serupa telah wujud. Jika tidak, isi false."
                   }
                 }
               }
@@ -62,58 +54,19 @@
         },
         "responses": {
           "200": {
-            "description": "Keputusan semakan. Status saved bermaksud soalan direkodkan. Status duplicate bermaksud soalan serupa telah wujud dan tidak disimpan.",
+            "description": "Keputusan semakan pertindihan.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "description": "Keputusan penyerahan.",
                   "properties": {
-                    "status": {
-                      "type": "string",
-                      "description": "saved, duplicate atau error."
-                    },
-                    "success": {
-                      "type": "boolean",
-                      "description": "true jika soalan disimpan."
-                    },
-                    "similarity": {
-                      "type": "number",
-                      "description": "Peratus persamaan dengan soalan sedia ada."
-                    },
-                    "matchedMpName": {
-                      "type": "string",
-                      "description": "Nama Ahli Parlimen yang telah mengemukakan soalan serupa."
-                    },
-                    "matchedQuestion": {
-                      "type": "string",
-                      "description": "Teks soalan serupa yang telah dikemukakan."
-                    },
-                    "questionId": {
-                      "type": "string",
-                      "description": "ID rekod soalan jika disimpan."
-                    },
-                    "message": {
-                      "type": "string",
-                      "description": "Mesej ringkas untuk dipaparkan kepada Ahli."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Soalan kosong atau permintaan tidak sah.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "description": "Ralat.",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "description": "Sebab ralat."
-                    }
+                    "status": { "type": "string", "description": "saved jika soalan direkodkan, duplicate jika soalan serupa telah wujud, error jika gagal." },
+                    "success": { "type": "boolean", "description": "true jika soalan disimpan." },
+                    "similarity": { "type": "number", "description": "Peratus persamaan dengan soalan sedia ada." },
+                    "matchedMpName": { "type": "string", "description": "Nama Ahli Parlimen yang telah mengemukakan soalan serupa." },
+                    "matchedQuestion": { "type": "string", "description": "Teks soalan serupa yang telah dikemukakan." },
+                    "questionId": { "type": "string", "description": "ID rekod soalan jika disimpan." },
+                    "message": { "type": "string", "description": "Mesej ringkas untuk dipaparkan kepada Ahli." }
                   }
                 }
               }
@@ -122,5 +75,8 @@
         }
       }
     }
+  },
+  "components": {
+    "securitySchemes": {}
   }
 }

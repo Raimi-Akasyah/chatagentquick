@@ -246,7 +246,11 @@ def lambda_handler(event, context):
         return resp(200, {})
 
     try:
-        body = json.loads(event.get("body") or "{}")
+        raw_body = event.get("body") or "{}"
+        if event.get("isBase64Encoded"):
+            import base64
+            raw_body = base64.b64decode(raw_body).decode("utf-8")
+        body = json.loads(raw_body)
     except Exception:
         return resp(400, {"error": "Permintaan tidak sah / Bad request"})
 
