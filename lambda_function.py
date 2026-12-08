@@ -17,34 +17,28 @@ CORS = {
 
 # MP Database
 MP_DATABASE = {
-    "demo@example.com": {
-        "name": "YB Admin Test",
-        "constituency": "Kawasan Test",
-        "mpId": "admin001"
-    },
-    "demo1@parlimen.gov.my": {
-        "name": "YB Dato' Ahmad Bin Khalil",
-        "constituency": "Kawasan Klang",
+    "ganabatirau.veraman@parlimen.gov.my": {
+        "name": "YB Tuan Ganabatirau a/l Veraman",
+        "constituency": "P110 Klang",
         "mpId": "mp001"
     },
-    "demo2@parlimen.gov.my": {
-        "name": "YB Datin Seri Nurul Izzah",
-        "constituency": "Kawasan Ampang",
+    "rodziah.ismail@parlimen.gov.my": {
+        "name": "YB Puan Hajah Rodziah binti Ismail",
+        "constituency": "P099 Ampang",
         "mpId": "mp002"
     },
-    "demo3@parlimen.gov.my": {
-        "name": "YB Mohd Nasir Bin Abdullah",
-        "constituency": "Kawasan Shah Alam",
+    "azli.yusof@parlimen.gov.my": {
+        "name": "YB Tuan Haji Azli bin Yusof",
+        "constituency": "P108 Shah Alam",
         "mpId": "mp003"
     }
 }
 
-# Valid credentials
+# Valid credentials (3 MP demo; slot tanpa nama pengguna diabaikan)
 VALID_CREDENTIALS = {
-    os.environ.get("DEMO_USERNAME", "").lower(): os.environ.get("DEMO_PASSWORD", ""),
-    os.environ.get("DEMO1_USERNAME", "").lower(): os.environ.get("DEMO1_PASSWORD", ""),
-    os.environ.get("DEMO2_USERNAME", "").lower(): os.environ.get("DEMO2_PASSWORD", ""),
-    os.environ.get("DEMO3_USERNAME", "").lower(): os.environ.get("DEMO3_PASSWORD", "")
+    os.environ[f"DEMO{n}_USERNAME"].lower(): os.environ.get(f"DEMO{n}_PASSWORD", "")
+    for n in (1, 2, 3)
+    if os.environ.get(f"DEMO{n}_USERNAME")
 }
 
 BUCKET_NAME = os.environ.get("QUESTIONS_BUCKET", "etanya-questions-prod")

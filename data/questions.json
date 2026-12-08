@@ -1,59 +1,29 @@
 {
   "meta": {
-    "note": "Soalan yang telah disediakan oleh semua MP. Digunakan untuk pengesanan duplikat.",
+    "note": "Soalan yang telah dihantar oleh MP. Digunakan untuk pengesanan duplikat. Kosong sehingga soalan dihantar semasa demo.",
     "mpList": [
       {
-        "id": "mp1",
-        "email": "demo1@parlimen.gov.my",
-        "name": "YB Dato' Ahmad Bin Khalil",
-        "constituency": "Kawasan Klang",
+        "id": "mp001",
+        "email": "ganabatirau.veraman@parlimen.gov.my",
+        "name": "YB Tuan Ganabatirau a/l Veraman",
+        "constituency": "P110 Klang",
         "region": "Selangor"
       },
       {
-        "id": "mp2",
-        "email": "demo2@parlimen.gov.my",
-        "name": "YB Datin Seri Nurul Izzah",
-        "constituency": "Kawasan Ampang",
+        "id": "mp002",
+        "email": "rodziah.ismail@parlimen.gov.my",
+        "name": "YB Puan Hajah Rodziah binti Ismail",
+        "constituency": "P099 Ampang",
+        "region": "Selangor"
+      },
+      {
+        "id": "mp003",
+        "email": "azli.yusof@parlimen.gov.my",
+        "name": "YB Tuan Haji Azli bin Yusof",
+        "constituency": "P108 Shah Alam",
         "region": "Selangor"
       }
     ]
   },
-  "questions": [
-    {
-      "id": "q1",
-      "mpId": "mp1",
-      "mpEmail": "demo1@parlimen.gov.my",
-      "mpName": "YB Dato' Ahmad Bin Khalil",
-      "constituency": "Kawasan Klang",
-      "type": "lisan",
-      "topic": "Bekalan air",
-      "question": "Apa yang telah dilakukan Kementerian untuk mengatasi gangguan bekalan air berulang di kawasan Klang? Bilakah dijangka penyelesaian masalah ini selesai?",
-      "submittedAt": "2024-11-15T10:30:00Z",
-      "keywords": ["air", "bekalan", "klang", "gangguan"]
-    },
-    {
-      "id": "q2",
-      "mpId": "mp2",
-      "mpEmail": "demo2@parlimen.gov.my",
-      "mpName": "YB Datin Seri Nurul Izzah",
-      "constituency": "Kawasan Ampang",
-      "type": "bertulis",
-      "topic": "Pembangunan infrastruktur",
-      "question": "Sila nyatakan peruntukan bajet bagi pembangunan infrastruktur jalan raya di kawasan Ampang untuk tahun kewangan 2024-2025. Berapa banyak projek yang masih dalam proses?",
-      "submittedAt": "2024-11-14T14:15:00Z",
-      "keywords": ["infrastruktur", "jalan", "bajet", "ampang"]
-    },
-    {
-      "id": "q3",
-      "mpId": "mp1",
-      "mpEmail": "demo1@parlimen.gov.my",
-      "mpName": "YB Dato' Ahmad Bin Khalil",
-      "constituency": "Kawasan Klang",
-      "type": "lisan",
-      "topic": "Kesihatan",
-      "question": "Berapa banyak tempat tidur di wad kecemasan hospital sektor kerajaan di Klang? Apakah rancangan untuk meningkatkan kapasiti?",
-      "submittedAt": "2024-11-13T09:45:00Z",
-      "keywords": ["hospital", "wad", "kecemasan", "kapasiti"]
-    }
-  ]
+  "questions": []
 }

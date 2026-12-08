@@ -96,16 +96,27 @@
     });
   }
 
-  /* Get MP's constituency dari sessionStorage (set sa chat.html) */
-  const mpConstituency = sessionStorage.getItem("etanyaConstituency") || null;
+  /* Kawasan MP daripada log masuk (disimpan oleh login.html), contohnya "P110 Klang" */
+  const mpConstituency = sessionStorage.getItem("etanyaConstituency") || "";
+
+  /* Padan kawasan ikut kod Parlimen (P110) jika ada, jika tidak ikut nama ("Kawasan Klang" = "Klang") */
+  function seatCode(value) {
+    const match = String(value || "").match(/\bP\.?\s*(\d{2,3})\b/i);
+    return match ? "P" + match[1].padStart(3, "0") : "";
+  }
+
+  function seatName(value) {
+    return String(value || "").replace(/^kawasan\s+/i, "").replace(/\bP\.?\s*\d{2,3}\b/i, "").trim().toLowerCase();
+  }
+
+  function sameSeat(first, second) {
+    if (!first || !second) return false;
+    const codes = [seatCode(first), seatCode(second)];
+    if (codes[0] && codes[1]) return codes[0] === codes[1];
+    return seatName(first) !== "" && seatName(first) === seatName(second);
+  }
 
   function matchesFilter(issue) {
-    // Filter by MP's constituency (auto-filter, bukan pilihan user)
-    if (mpConstituency && mpConstituency !== "—") {
-      // If user has constituency, only show issues marked as myArea
-      if (!issue.myArea) return false;
-    }
-    
     if (activeFilter === "myArea") return issue.myArea;
     if (activeFilter === "dewan") return Boolean(issue.dewan);
     if (activeFilter === "chat") return isRelatedToChat(issue);
@@ -388,6 +399,7 @@
       "Saya ingin membangkitkan isu ini di Parlimen.",
       `Isu: ${issue.title}.`,
       `Kementerian: ${issue.ministry}.`,
+      issue.area ? `Lokasi: ${issue.area}, kawasan ${issue.constituency}.` : "",
       `Ringkasan Radar Isu (data contoh demo, bukan fakta sahih): ${formatNumber(issue.mentions24h)} sebutan dalam 24 jam, naik ${issue.change24h}%, sentimen negatif ${issue.sentiment.negative}%.`,
       `Rekod Hansard (contoh): ${issue.hansard}`,
       `Sudut yang dicadangkan: ${issue.angle}`,
@@ -460,6 +472,7 @@
     parliament.classList.add("parliament-box");
     const facts = el("dl", "parliament-facts");
     [
+      ...(issue.area ? [["Lokasi", `${issue.area} · ${issue.constituency}`]] : []),
       ["Dewan hari ini", issue.dewan ? issue.dewan.label : "Tiada dalam aturan urusan hari ini"],
       ["Rekod Hansard", issue.hansard],
       ["Sudut soalan", issue.angle]
@@ -556,10 +569,14 @@
 
   function openIssue(id) {
     if (!data) return;
+    /* Mod Dewan menghantar id generik; buka isu Dewan untuk kawasan MP jika id itu tiada */
+    const target = data.issues.find((issue) => issue.id === id)
+      || data.issues.find((issue) => issue.dewan && issue.dewan.openInDewan)
+      || sortedIssues()[0];
     activeFilter = "all";
     syncFilterButtons();
     portal.showView("radar");
-    selectIssue(id, { focus: true });
+    selectIssue(target.id, { focus: true });
   }
 
   function syncFilterButtons() {
@@ -597,6 +614,12 @@
       if (!json || !json.meta || !Array.isArray(json.issues) || !json.issues.length) {
         throw new TypeError("Bentuk data Radar Isu tidak sah.");
       }
+      /* Setiap MP hanya melihat isu kawasan sendiri. Tanpa kawasan, semua isu dipaparkan. */
+      const mine = json.issues.filter((issue) => sameSeat(issue.constituency, mpConstituency));
+      json.issues = (mine.length ? mine : json.issues).map((issue) => ({
+        ...issue,
+        myArea: sameSeat(issue.constituency, mpConstituency)
+      }));
       data = json;
       selectedId = sortedIssues()[0].id;
       els.updated.textContent = data.meta.updatedLabel || "";
