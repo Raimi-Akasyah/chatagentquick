@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b2a56">
-  <title>Pembantu AI e-Tanya | e-Tanya</title>
+  <title>Sediakan Soalan | e-Tanya</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -85,16 +85,16 @@
     <div class="body">
       <aside class="sidebar" aria-label="Navigasi ruang kerja">
         <nav>
-          <button class="nav-item" id="nav-assistant" type="button" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Pembantu AI e-Tanya</button>
-          <button class="nav-item" id="nav-radar" type="button"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>Radar Isu<span class="nav-badge">Demo</span></button>
-          <button class="nav-item" id="nav-dewan" type="button"><svg class="icon" aria-hidden="true"><use href="#i-dewan"/></svg>Mod Dewan<span class="nav-badge">Demo</span></button>
+          <button class="nav-item" id="nav-assistant" type="button" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Sediakan Soalan</button>
+          <button class="nav-item" id="nav-radar" type="button"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>Isu Kawasan<span class="nav-badge">Demo</span></button>
+          <button class="nav-item" id="nav-dewan" type="button"><svg class="icon" aria-hidden="true"><use href="#i-dewan"/></svg>Soalan Tambahan<span class="nav-badge">Demo</span></button>
           <button class="nav-item" id="nav-guide" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Panduan Pengguna</button>
         </nav>
       </aside>
 
       <main id="main-content" class="main" tabindex="-1">
-        <h1 id="page-title" class="sr-only">Pembantu AI e-Tanya</h1>
-        <section id="chat-view" class="chat-card" aria-label="Perbualan dengan Pembantu AI e-Tanya">
+        <h1 id="page-title" class="sr-only">Sediakan Soalan</h1>
+        <section id="chat-view" class="chat-card" aria-label="Perbualan untuk menyediakan soalan Parlimen">
           <p class="responsibility-note" role="note">
             <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
             <span>Jawapan AI ialah draf bantuan, bukan pengesahan rasmi. Ahli Parlimen hendaklah mengesahkan fakta, angka, sumber dan pematuhan peraturan sebelum menggunakan atau mengemukakan kandungan. Tanggungjawab semakan dan penggunaan akhir terletak pada pengguna.</span>
@@ -106,7 +106,7 @@
           <header class="insight-header">
             <div>
               <p class="guide-eyebrow">Demo · Templat produksi</p>
-              <h2 id="radar-title" tabindex="-1">Radar Isu</h2>
+              <h2 id="radar-title" tabindex="-1">Isu Kawasan</h2>
               <p>Isu yang sedang naik dalam berita, media sosial dan aduan awam, dipadankan dengan urusan Dewan hari ini dan kawasan anda.</p>
             </div>
             <p id="radar-updated" class="insight-updated"></p>
@@ -147,7 +147,7 @@
             <section id="radar-detail" class="panel radar-detail" aria-label="Butiran isu"></section>
           </div>
           <details class="panel build-notes">
-            <summary>Cara Radar Isu dibina untuk produksi</summary>
+            <summary>Cara Isu Kawasan dibina untuk produksi</summary>
             <ol class="pipeline">
               <li><strong>Sumber</strong><span>Berita dalam talian (RSS), media sosial awam, aduan awam, Hansard dan Aturan Urusan Mesyuarat harian.</span></li>
               <li><strong>Pengumpulan berjadual</strong><span>Amazon EventBridge Scheduler mencetuskan AWS Lambda atau Step Functions setiap 15 minit. Data mentah disimpan dalam Amazon S3.</span></li>
@@ -163,7 +163,7 @@
           <header class="insight-header">
             <div>
               <p class="guide-eyebrow">Demo simulasi · Dalam Dewan</p>
-              <h2 id="dewan-title" tabindex="-1">Mod Dewan</h2>
+              <h2 id="dewan-title" tabindex="-1">Soalan Tambahan</h2>
               <p>Mendengar jawapan Menteri, mengesan perkara yang tidak dijawab, dan menyediakan soalan tambahan sebelum YB perlu bangun.</p>
             </div>
           </header>
@@ -233,7 +233,7 @@
           <header class="guide-header">
             <p class="guide-eyebrow">Panduan ringkas</p>
             <h2 id="guide-title" tabindex="-1">Cara menggunakan e-Tanya</h2>
-            <p>Gunakan Pembantu AI e-Tanya untuk mendapatkan bantuan menyediakan draf pertanyaan Parlimen.</p>
+            <p>Gunakan <strong>Sediakan Soalan</strong> untuk mendapatkan bantuan AI menyediakan draf soalan Parlimen.</p>
           </header>
           <div class="guide-grid">
             <article class="guide-card">
@@ -281,13 +281,13 @@
             <article class="guide-card">
               <span class="guide-step" aria-hidden="true">7</span>
               <div>
-                <h3>Cuba Radar Isu dan Mod Dewan (demo)</h3>
-                <p><strong>Radar Isu</strong> menunjukkan isu yang sedang naik. <strong>Mod Dewan</strong> mensimulasikan 30 saat sebelum soalan tambahan. Kedua-duanya menggunakan data contoh dan boleh menghantar konteks terus kepada Pembantu AI.</p>
+                <h3>Cuba Isu Kawasan dan Soalan Tambahan (demo)</h3>
+                <p><strong>Isu Kawasan</strong> menunjukkan isu yang sedang naik di kawasan anda. <strong>Soalan Tambahan</strong> mensimulasikan 30 saat sebelum anda bangun untuk soalan tambahan dalam Dewan. Kedua-duanya menggunakan data contoh dan boleh menghantar konteks terus kepada pembantu AI.</p>
               </div>
             </article>
           </div>
-          <p class="guide-note">Jangan masukkan kata laluan atau maklumat sulit ke dalam chat. Untuk kembali, pilih <strong>Pembantu AI e-Tanya</strong> pada menu kiri.</p>
-          <button id="guide-start-chat" class="btn-primary guide-start-chat" type="button">Buka Pembantu AI e-Tanya</button>
+          <p class="guide-note">Jangan masukkan kata laluan atau maklumat sulit ke dalam chat. Untuk kembali, pilih <strong>Sediakan Soalan</strong> pada menu kiri.</p>
+          <button id="guide-start-chat" class="btn-primary guide-start-chat" type="button">Mula sediakan soalan</button>
         </section>
         <section id="draft-view" class="draft-view" aria-labelledby="draft-title" hidden>
           <header class="draft-header">
@@ -329,14 +329,14 @@
         <section class="card">
           <h2><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Urusan Parlimen</h2>
           <h3 class="prompt-title">Prompt pantas</h3>
-          <p class="prompt-help">Pilih untuk terus menghantar arahan kepada Pembantu AI e-Tanya.</p>
+          <p class="prompt-help">Pilih untuk terus menghantar arahan kepada pembantu AI.</p>
           <div id="prompt-list" class="prompt-list" aria-live="polite"></div>
         </section>
         <section class="card" aria-labelledby="rail-radar-title">
-          <h2 id="rail-radar-title"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>Radar Isu</h2>
+          <h2 id="rail-radar-title"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>Isu Kawasan</h2>
           <p id="rail-radar-help" class="prompt-help">Isu paling panas sekarang (data contoh).</p>
           <ul id="rail-radar-list" class="rail-radar-list"></ul>
-          <button id="rail-radar-open" class="rail-link" type="button">Buka Radar Isu</button>
+          <button id="rail-radar-open" class="rail-link" type="button">Buka Isu Kawasan</button>
         </section>
       </aside>
     </div>
@@ -421,9 +421,9 @@
   }
 
   const workspaceViews = {
-    assistant: { section: chatView, nav: navAssistant, title: "Pembantu AI e-Tanya", focusId: "main-content", rail: true },
-    radar: { section: radarView, nav: navRadar, title: "Radar Isu", focusId: "radar-title", rail: false },
-    dewan: { section: dewanView, nav: navDewan, title: "Mod Dewan", focusId: "dewan-title", rail: false },
+    assistant: { section: chatView, nav: navAssistant, title: "Sediakan Soalan", focusId: "main-content", rail: true },
+    radar: { section: radarView, nav: navRadar, title: "Isu Kawasan", focusId: "radar-title", rail: false },
+    dewan: { section: dewanView, nav: navDewan, title: "Soalan Tambahan", focusId: "dewan-title", rail: false },
     guide: { section: guideView, nav: navGuide, title: "Panduan Pengguna e-Tanya", focusId: "guide-title", rail: false }
   };
   let currentView = "assistant";
@@ -889,7 +889,7 @@
       try {
         recordQuery(prompt);
         updateSuggestedPrompts();
-        promptStatus.textContent = "Pertanyaan dihantar kepada Pembantu AI e-Tanya.";
+        promptStatus.textContent = "Pertanyaan dihantar kepada pembantu AI.";
         
         // Add disclaimer after a short delay
         setTimeout(injectAIDisclaimer, 1500);
@@ -909,7 +909,7 @@
     }
   }
 
-  /* Simpan draf daripada panel lain (Radar Isu, Mod Dewan) tanpa mengganggu editor */
+  /* Simpan draf daripada panel lain (Isu Kawasan, Soalan Tambahan) tanpa mengganggu editor */
   function addDraftFromPanel(title, content) {
     const cleanTitle = String(title || "").trim().slice(0, 120);
     const cleanContent = String(content || "").trim();
@@ -946,7 +946,7 @@
       }
       showWorkspaceView("assistant");
       const sent = await sendPrompt(prompt);
-      showToast(sent ? "Dihantar kepada Pembantu AI e-Tanya." : "Pertanyaan tidak dapat dihantar. Sila cuba lagi.");
+      showToast(sent ? "Dihantar kepada pembantu AI." : "Pertanyaan tidak dapat dihantar. Sila cuba lagi.");
       return sent;
     }
   };
